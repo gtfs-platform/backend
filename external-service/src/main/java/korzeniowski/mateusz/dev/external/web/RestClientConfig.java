@@ -12,7 +12,7 @@ import org.springframework.web.client.RestClient;
 @EnableConfigurationProperties(RestClientProperties.class)
 public class RestClientConfig {
     @Bean
-    public RestClient gtfsRestClient() {
+    public RestClient restClient() {
         return RestClient.builder()
                 .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_OCTET_STREAM_VALUE)
                 .build();

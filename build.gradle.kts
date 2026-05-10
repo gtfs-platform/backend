@@ -19,6 +19,7 @@ allprojects {
 val spockCore = libs.spock.core
 val junitLauncher = libs.junit.platform.launcher
 val springBom = libs.spring.boot.bom
+val lombok = libs.lombok
 
 val springModules = setOf("app", "service", "infrastructure", "external-service")
 
@@ -36,6 +37,8 @@ subprojects {
     }
 
     dependencies {
+        add("compileOnly", lombok)
+        add("annotationProcessor", lombok)
         add("testImplementation", spockCore)
         add("testRuntimeOnly", junitLauncher)
     }

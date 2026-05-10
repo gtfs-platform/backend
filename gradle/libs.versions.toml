@@ -1,5 +1,6 @@
 [versions]
 spring-boot = "4.0.6"
+lombok = "1.18.36"
 jooq = "3.19.15"
 jooq-plugin = "9.0"
 flyway = "10.20.1"
@@ -23,6 +24,9 @@ flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
 flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
 
 postgresql-jdbc = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+# Lombok
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 
 # Cache
 caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }

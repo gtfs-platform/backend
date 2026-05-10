@@ -19,6 +19,7 @@ For module-level details see `docs/` directory.
 - **Cache:** Caffeine (in-process)
 - **RT parsing:** `gtfs-realtime-bindings` (Protocol Buffers)
 - **Tests:** Spock (Groovy), Testcontainers; test data via shared Test Fixtures
+- **Boilerplate reduction:** Lombok (`compileOnly`, zero runtime footprint)
 
 ---
 
@@ -93,6 +94,15 @@ using `StructuredTaskScope.ShutdownOnFailure`.
 - Records for all immutable value objects and domain entities.
 - Typed ID wrappers (`StopId`, `TripId`, `RouteId`) — never raw `String` as identifiers.
 - Package root: `korzeniowski.mateusz.dev.<module>.<feature>`
+
+---
+
+## Lombok Conventions
+
+- `@Slf4j` — only permitted Lombok annotation in `domain` and `common` (logging is not a framework dep).
+- `@RequiredArgsConstructor` — preferred over explicit constructor boilerplate in Spring beans.
+- **Never** use `@Data`, `@Value`, or `@Builder` on domain objects — use records instead.
+- `@Getter` / `@Setter` only on mutable Spring-managed beans (e.g. `@ConfigurationProperties` classes that cannot be records).
 
 ---
 
