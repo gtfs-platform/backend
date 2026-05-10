@@ -1,18 +1,30 @@
+import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.tasks.testing.Test
+import org.gradle.jvm.toolchain.JavaLanguageVersion
+
 plugins {
     alias(libs.plugins.spring.boot) apply false
-    alias(libs.plugins.spring.dependency.management) apply false
     alias(libs.plugins.jooq.codegen) apply false
 }
 
 allprojects {
     group = "korzeniowski.mateusz.dev"
     version = "0.0.1-SNAPSHOT"
+
+    repositories {
+        mavenCentral()
+    }
 }
 
 val spockCore = libs.spock.core
 val junitLauncher = libs.junit.platform.launcher
+val springBom = libs.spring.boot.bom
+
+val springModules = setOf("app", "service", "infrastructure", "external-service")
 
 subprojects {
+
+    apply(plugin = "java-library")
     apply(plugin = "groovy")
     apply(plugin = "jacoco")
     apply(plugin = "java-test-fixtures")
@@ -23,16 +35,19 @@ subprojects {
         }
     }
 
-    repositories {
-        mavenCentral()
-    }
-
     dependencies {
-        "testImplementation"(spockCore)
-        "testRuntimeOnly"(junitLauncher)
+        add("testImplementation", spockCore)
+        add("testRuntimeOnly", junitLauncher)
     }
 
     tasks.withType<Test> {
         useJUnitPlatform()
+    }
+}
+
+configure(subprojects.filter { it.name in springModules }) {
+    dependencies {
+        add("implementation", platform(springBom))
+        add("annotationProcessor", platform(springBom))
     }
 }

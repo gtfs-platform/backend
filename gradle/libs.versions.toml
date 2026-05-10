@@ -1,6 +1,5 @@
 [versions]
 spring-boot = "4.0.6"
-dependency-management = "1.1.7"
 jooq = "3.19.15"
 jooq-plugin = "9.0"
 flyway = "10.20.1"
@@ -10,17 +9,19 @@ testcontainers = "1.20.4"
 postgresql = "42.7.4"
 
 [libraries]
-# Spring Boot starters — versions managed by Spring Boot BOM via platform()
-spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
+# Spring Boot starters — versions managed by Spring Boot BOM
 spring-boot-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
 spring-boot-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq" }
 spring-boot-cache = { module = "org.springframework.boot:spring-boot-starter-cache" }
 spring-boot-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 
 # Database
 jooq-codegen = { module = "org.jooq:jooq-codegen", version.ref = "jooq" }
+
 flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
 flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+
 postgresql-jdbc = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
 
 # Cache
@@ -29,15 +30,15 @@ caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "c
 # Testing
 spock-core = { module = "org.spockframework:spock-core", version.ref = "spock" }
 spock-spring = { module = "org.spockframework:spock-spring", version.ref = "spock" }
+
 testcontainers-core = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
 testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
 
-# BOMs and platform management
-spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
-testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+# BOM
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
-spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "dependency-management" }
 jooq-codegen = { id = "nu.studer.jooq", version.ref = "jooq-plugin" }
