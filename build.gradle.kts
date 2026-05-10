@@ -37,8 +37,6 @@ subprojects {
     }
 
     dependencies {
-        add("compileOnly", lombok)
-        add("annotationProcessor", lombok)
         add("testImplementation", spockCore)
         add("testRuntimeOnly", junitLauncher)
     }
@@ -52,5 +50,7 @@ configure(subprojects.filter { it.name in springModules }) {
     dependencies {
         add("implementation", platform(springBom))
         add("annotationProcessor", platform(springBom))
+        add("compileOnly", lombok)
+        add("annotationProcessor", lombok)
     }
 }

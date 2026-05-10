@@ -14,9 +14,9 @@ public class RestClientFileDownloader implements FileDownloader {
     private final RestClient restClient;
 
     @Override
-    public Optional<FileData> downloadIfModified(String url, String etag, String lastModified) {
+    public Optional<FileData> downloadIfModified(String path, String etag, String lastModified) {
         var head = restClient.method(HttpMethod.HEAD)
-                .uri(url)
+                .uri(builder -> builder.path(path).build())
                 .retrieve()
                 .toBodilessEntity();
 
@@ -31,17 +31,13 @@ public class RestClientFileDownloader implements FileDownloader {
             return Optional.empty();
         }
 
-        return Optional.of(fetch(url));
+        return Optional.of(download(path));
     }
 
     @Override
-    public FileData download(String url) {
-        return fetch(url);
-    }
-
-    private FileData fetch(String url) {
+    public FileData download(String path) {
         var response = restClient.get()
-                .uri(url)
+                .uri(builder -> builder.path(path).build())
                 .retrieve()
                 .toEntity(byte[].class);
 

@@ -1,6 +1,7 @@
 gtfs:
+  base-url: https://otwarte.miasto.lodz.pl
   feeds:
-    static-url: https://gtfs.ztp.lodz.pl/GTFS_global.zip
-    trip-updates-url: https://gtfs.ztp.lodz.pl/trip_updates.bin
-    vehicle-positions-url: https://gtfs.ztp.lodz.pl/vehicle_positions.bin
-    alerts-url: https://gtfs.ztp.lodz.pl/alerts.bin
+    static-path: /wp-content/uploads/2025/06/GTFS.zip
+    trip-updates-path: /wp-content/uploads/trip_updates.bin
+    vehicle-positions-path: /wp-content/uploads/vehicle_positions.bin
+    alerts-path: /wp-content/uploads/alerts.bin

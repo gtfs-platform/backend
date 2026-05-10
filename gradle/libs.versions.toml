@@ -11,6 +11,7 @@ postgresql = "42.7.4"
 
 [libraries]
 # Spring Boot starters — versions managed by Spring Boot BOM
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
 spring-boot-web = { module = "org.springframework.boot:spring-boot-starter-web" }
 spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
 spring-boot-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq" }

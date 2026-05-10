@@ -99,7 +99,7 @@ using `StructuredTaskScope.ShutdownOnFailure`.
 
 ## Lombok Conventions
 
-- `@Slf4j` — only permitted Lombok annotation in `domain` and `common` (logging is not a framework dep).
+- Lombok is available in Spring modules only (`app`, `service`, `infrastructure`, `external-service`). Not available in `domain` or `common`.
 - `@RequiredArgsConstructor` — preferred over explicit constructor boilerplate in Spring beans.
 - **Never** use `@Data`, `@Value`, or `@Builder` on domain objects — use records instead.
 - `@Getter` / `@Setter` only on mutable Spring-managed beans (e.g. `@ConfigurationProperties` classes that cannot be records).

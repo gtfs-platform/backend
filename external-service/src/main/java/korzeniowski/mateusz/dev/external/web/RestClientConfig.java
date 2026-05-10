@@ -12,8 +12,9 @@ import org.springframework.web.client.RestClient;
 @EnableConfigurationProperties(RestClientProperties.class)
 public class RestClientConfig {
     @Bean
-    public RestClient restClient() {
+    public RestClient restClient(RestClientProperties properties) {
         return RestClient.builder()
+                .baseUrl(properties.baseUrl())
                 .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_OCTET_STREAM_VALUE)
                 .build();
     }
