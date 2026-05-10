@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: mpk-lodz-api
+  threads:
+    virtual:
+      enabled: true
