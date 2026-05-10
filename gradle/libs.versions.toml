@@ -5,7 +5,7 @@ jooq = "3.19.15"
 jooq-plugin = "9.0"
 flyway = "10.20.1"
 caffeine = "3.1.8"
-spock = "2.4-groovy-4.0"
+spock = "2.4-groovy-5.0"
 testcontainers = "1.20.4"
 postgresql = "42.7.4"
 
@@ -15,6 +15,7 @@ spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" 
 spring-boot-web = { module = "org.springframework.boot:spring-boot-starter-web" }
 spring-boot-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq" }
 spring-boot-cache = { module = "org.springframework.boot:spring-boot-starter-cache" }
+spring-boot-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 
 # Database
 jooq-codegen = { module = "org.jooq:jooq-codegen", version.ref = "jooq" }
@@ -27,6 +28,7 @@ caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "c
 
 # Testing
 spock-core = { module = "org.spockframework:spock-core", version.ref = "spock" }
+spock-spring = { module = "org.spockframework:spock-spring", version.ref = "spock" }
 testcontainers-core = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
 testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
 

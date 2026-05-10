@@ -128,13 +128,9 @@ using `StructuredTaskScope.ShutdownOnFailure`.
 
 ## Agent Constraints
 
-Agent should:
-- Generate and modify code files only
-- Never execute git commands (commit, push, pull)
-- Never run builds, tests, or CLI commands (gradle, java, etc.)
-- Never run linters or formatters
-
-Configure agent mode via plugin GUI to respect these constraints.
+- NEVER execute git commands (commit, push, pull)
+- NEVER run builds, tests, or CLI commands (gradle, java, etc.)
+- NEVER run linters or formatters
 
 ---
 

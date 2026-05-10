@@ -10,4 +10,6 @@ dependencies {
     implementation(project(":common"))
 
     implementation(libs.spring.boot.web)
+    testImplementation(libs.spring.boot.test)
+    testImplementation(libs.spock.spring)
 }
