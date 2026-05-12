@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/mpk_lodz
-    username: postgres
-    password: postgres
+    username: mpk_lodz_user
+    password: 2137
     driver-class-name: org.postgresql.Driver
   flyway:
     enabled: true
