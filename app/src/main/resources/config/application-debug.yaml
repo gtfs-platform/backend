@@ -1,0 +1,7 @@
+logging:
+  level:
+    root: DEBUG
+    org.springframework: DEBUG
+    org.flywaydb: DEBUG
+    com.zaxxer.hikari: DEBUG
+    korzeniowski.mateusz.dev: DEBUG

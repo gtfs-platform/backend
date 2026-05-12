@@ -8,6 +8,10 @@ dependencies {
 
     implementation(libs.spring.boot.web)
 
+    runtimeOnly(libs.postgresql.jdbc)
+    runtimeOnly(libs.flyway.core)
+    runtimeOnly(libs.flyway.postgresql)
+
     testImplementation(libs.spring.boot.test)
     testImplementation(libs.spock.spring)
 }
