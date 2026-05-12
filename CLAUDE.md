@@ -1,9 +1,11 @@
 # CLAUDE.md
 
-Public transit app consuming GTFS (static) and GTFS-RT (realtime) feeds. Java 25 + Spring Boot 4 backend, mobile frontend (out of scope).
+Public transit app consuming GTFS (static) and GTFS-RT (realtime) feeds. Java 25 + Spring Boot 4 backend, mobile
+frontend (out of scope).
 
 **Reference implementation:** Łódź, Poland open data feeds.
-**Design goal:** City-agnostic architecture. GTFS provider is configurable; switching from Łódź to Warsaw (or any GTFS-compliant city) requires only configuration changes, not code changes.
+**Design goal:** City-agnostic architecture. GTFS provider is configurable; switching from Łódź to Warsaw (or any
+GTFS-compliant city) requires only configuration changes, not code changes.
 
 For module-level details see `docs/` directory.
 
@@ -36,6 +38,7 @@ root
 ```
 
 **Dependency rules** (strictly enforced via Gradle):
+
 - `domain` → nothing internal
 - `common` → nothing internal
 - `infrastructure` → `domain`, `common`
@@ -99,10 +102,12 @@ using `StructuredTaskScope.ShutdownOnFailure`.
 
 ## Lombok Conventions
 
-- Lombok is available in Spring modules only (`app`, `service`, `infrastructure`, `external-service`). Not available in `domain` or `common`.
+- Lombok is available in Spring modules only (`app`, `service`, `infrastructure`, `external-service`). Not available in
+  `domain` or `common`.
 - `@RequiredArgsConstructor` — preferred over explicit constructor boilerplate in Spring beans.
 - **Never** use `@Data`, `@Value`, or `@Builder` on domain objects — use records instead.
-- `@Getter` / `@Setter` only on mutable Spring-managed beans (e.g. `@ConfigurationProperties` classes that cannot be records).
+- `@Getter` / `@Setter` only on mutable Spring-managed beans (e.g. `@ConfigurationProperties` classes that cannot be
+  records).
 
 ---
 
@@ -134,6 +139,33 @@ using `StructuredTaskScope.ShutdownOnFailure`.
 | `vehicle_positions.bin` | Protobuf RT | Polled every ~15–30 s |
 | `alerts.bin`            | Protobuf RT | Polled every ~15–30 s |
 
+## Static GTFS Schema (Łódź)
+
+**`agency.txt`** — `agency_id`, `agency_name`, `agency_url`, `agency_timezone`, `agency_lang`, `agency_phone`,
+`agency_fare_url`, `agency_email`
+
+**`routes.txt`** — `route_id`, `agency_id`, `route_short_name`, `route_long_name`, `route_desc`, `route_type`,
+`route_url`, `route_color`, `route_text_color`, `route_sort_order`, `continuous_pickup`, `continuous_drop_off`
+
+**`trips.txt`** — `route_id`, `service_id`, `trip_id`, `trip_headsign`, `trip_short_name`, `direction_id`, `block_id`,
+`shape_id`, `wheelchair_accessible`, `bikes_allowed`
+
+**`stop_times.txt`** — `trip_id`, `arrival_time`, `departure_time`, `stop_id`, `stop_sequence`, `stop_headsign`,
+`pickup_type`, `drop_off_type`, `shape_dist_traveled`, `timepoint`
+
+**`stops.txt`** — `stop_id`, `stop_code`, `stop_name`, `stop_desc`, `stop_lat`, `stop_lon`, `zone_id`, `stop_url`,
+`location_type`, `parent_station`, `stop_timezone`, `wheelchair_boarding`
+
+**`calendar.txt`** — `service_id`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday`, `saturday`, `sunday`,
+`start_date`, `end_date`
+
+**`calendar_dates.txt`** — `service_id`, `date`, `exception_type`
+
+**`shapes.txt`** — `shape_id`, `shape_pt_lat`, `shape_pt_lon`, `shape_pt_sequence`, `shape_dist_traveled`
+
+**`feed_info.txt`** — `feed_publisher_name`, `feed_publisher_url`, `feed_lang`, `feed_start_date`, `feed_end_date`,
+`feed_version`, `feed_contact_email`, `feed_contact_url`
+
 ---
 
 ## Agent Constraints
@@ -145,4 +177,5 @@ using `StructuredTaskScope.ShutdownOnFailure`.
 ---
 
 ## Out of Scope (for now)
+
 Authentication, frontend, Docker, push notifications, historical analytics.
