@@ -1,9 +1,9 @@
 [versions]
 spring-boot = "4.0.6"
 lombok = "1.18.36"
-jooq = "3.19.15"
-jooq-plugin = "9.0"
-flyway = "10.20.1"
+jooq = "3.21.1"
+jooq-plugin = "10.1"
+flyway = "11.14.1"
 caffeine = "3.1.8"
 spock = "2.4-groovy-5.0"
 testcontainers = "1.20.4"
@@ -12,7 +12,6 @@ postgresql = "42.7.10"
 [libraries]
 # Spring Boot starters — versions managed by Spring Boot BOM
 spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
-spring-boot-jdbc = { module = "org.springframework.boot:spring-boot-starter-jdbc" }
 spring-boot-web = { module = "org.springframework.boot:spring-boot-starter-web" }
 spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
 spring-boot-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq" }
