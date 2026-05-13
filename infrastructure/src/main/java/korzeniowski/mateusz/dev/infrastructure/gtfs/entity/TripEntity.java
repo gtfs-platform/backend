@@ -6,10 +6,10 @@ public record TripEntity(
         String tripId,
         String tripHeadsign,
         String tripShortName,
-        Integer directionId,
+        Short directionId,
         String blockId,
         String shapeId,
-        Integer wheelchairAccessible,
-        Integer bikesAllowed
+        Short wheelchairAccessible,
+        Short bikesAllowed
 ) {
 }

@@ -5,6 +5,6 @@ import java.time.LocalDate;
 public record CalendarDateEntity(
         String serviceId,
         LocalDate date,
-        Integer exceptionType
+        Short exceptionType
 ) {
 }

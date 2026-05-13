@@ -6,12 +6,12 @@ public record RouteEntity(
         String routeShortName,
         String routeLongName,
         String routeDesc,
-        Integer routeType,
+        Short routeType,
         String routeUrl,
         String routeColor,
         String routeTextColor,
         Integer routeSortOrder,
-        Integer continuousPickup,
-        Integer continuousDropOff
+        Short continuousPickup,
+        Short continuousDropOff
 ) {
 }

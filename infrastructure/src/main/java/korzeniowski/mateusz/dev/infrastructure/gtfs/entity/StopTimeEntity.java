@@ -9,9 +9,9 @@ public record StopTimeEntity(
         String stopId,
         Integer stopSequence,
         String stopHeadsign,
-        Integer pickupType,
-        Integer dropOffType,
+        Short pickupType,
+        Short dropOffType,
         Double shapeDistTraveled,
-        Integer timepoint
+        Short timepoint
 ) {
 }

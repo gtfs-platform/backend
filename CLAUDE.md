@@ -168,6 +168,14 @@ using `StructuredTaskScope.ShutdownOnFailure`.
 
 ---
 
+## Code Style
+
+- No blank line between opening `{` and the first class member.
+- One blank line before the class closing `}`.
+- No single-letter or abbreviated variable names (`r`, `i`, `e`). Use descriptive names: loop index → `offset`, jOOQ record locals → `record`, method parameters → full entity noun (`agency`, `route`, `stopTime`).
+
+---
+
 ## Agent Constraints
 
 - NEVER execute git commands (commit, push, pull)

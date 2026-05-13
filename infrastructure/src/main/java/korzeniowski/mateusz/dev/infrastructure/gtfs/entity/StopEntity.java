@@ -9,9 +9,9 @@ public record StopEntity(
         Double stopLon,
         String zoneId,
         String stopUrl,
-        Integer locationType,
+        Short locationType,
         String parentStation,
         String stopTimezone,
-        Integer wheelchairBoarding
+        Short wheelchairBoarding
 ) {
 }
