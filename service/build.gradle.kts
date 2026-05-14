@@ -5,6 +5,7 @@ dependencies {
     implementation(project(":common"))
 
     implementation(libs.spring.boot.starter)
+    implementation(libs.commons.csv)
 
     testImplementation(testFixtures(project(":domain")))
     testImplementation(testFixtures(project(":infrastructure")))
