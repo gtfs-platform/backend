@@ -1,6 +1,6 @@
 package korzeniowski.mateusz.dev.external.file;
 
-public record FileData(
+public record DownloadedFile(
         byte[] bytes,
         String etag,
         String lastModified
