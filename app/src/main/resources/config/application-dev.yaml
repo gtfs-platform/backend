@@ -7,7 +7,7 @@ spring:
 
 gtfs:
   import:
-    cron: "0 0 3 * * *"
+    cron: "0 4 21 * * *"
   base-url: https://otwarte.miasto.lodz.pl
   feeds:
     static-path: /wp-content/uploads/2025/06/GTFS.zip

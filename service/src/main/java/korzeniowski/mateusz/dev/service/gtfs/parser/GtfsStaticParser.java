@@ -4,4 +4,5 @@ import korzeniowski.mateusz.dev.service.gtfs.GtfsStaticData;
 
 public interface GtfsStaticParser {
     GtfsStaticData parse(byte[] zipBytes);
+
 }

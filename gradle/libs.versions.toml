@@ -36,6 +36,9 @@ caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "c
 # CSV parsing
 commons-csv = { module = "org.apache.commons:commons-csv", version.ref = "commons-csv" }
 
+# Transactions
+spring-tx = { module = "org.springframework:spring-tx" }
+
 # Testing
 spock-core = { module = "org.spockframework:spock-core", version.ref = "spock" }
 spock-spring = { module = "org.spockframework:spock-spring", version.ref = "spock" }

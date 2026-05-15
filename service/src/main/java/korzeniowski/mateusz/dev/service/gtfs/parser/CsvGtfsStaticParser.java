@@ -15,6 +15,7 @@ import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayInputStream;
+import java.util.Arrays;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -232,7 +233,17 @@ public class CsvGtfsStaticParser implements GtfsStaticParser {
     }
 
     private Iterable<CSVRecord> records(byte[] bytes) throws IOException {
-        return GTFS_FORMAT.parse(new InputStreamReader(new ByteArrayInputStream(bytes), StandardCharsets.UTF_8));
+        return GTFS_FORMAT.parse(new InputStreamReader(new ByteArrayInputStream(stripBom(bytes)), StandardCharsets.UTF_8));
+    }
+
+    private static byte[] stripBom(byte[] bytes) {
+        if (bytes.length >= 3
+                && (bytes[0] & 0xFF) == 0xEF
+                && (bytes[1] & 0xFF) == 0xBB
+                && (bytes[2] & 0xFF) == 0xBF) {
+            return Arrays.copyOfRange(bytes, 3, bytes.length);
+        }
+        return bytes;
     }
 
     private static Duration parseGtfsTime(String value) {
