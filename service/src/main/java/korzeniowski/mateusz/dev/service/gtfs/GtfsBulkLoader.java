@@ -28,7 +28,6 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
-import static korzeniowski.mateusz.dev.infrastructure.gtfs.jooq.Tables.FEED_INFO;
 import static korzeniowski.mateusz.dev.service.gtfs.GtfsCopyFormat.*;
 
 @Component
@@ -57,13 +56,6 @@ public class GtfsBulkLoader {
     private static final int PIPE_BUFFER_SIZE = 65536;
 
     private final DSLContext dsl;
-
-    public String currentFeedVersion() {
-        return dsl.select(FEED_INFO.FEED_VERSION)
-                .from(FEED_INFO)
-                .limit(1)
-                .fetchOneInto(String.class);
-    }
 
     @Transactional
     public void replace(GtfsStaticData data) {
