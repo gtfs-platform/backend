@@ -12,7 +12,6 @@ dependencies {
     runtimeOnly(libs.flyway.core)
     runtimeOnly(libs.flyway.postgresql)
 
-    testImplementation(libs.spring.boot.test)
     testImplementation(libs.spring.boot.test.mvc)
     testImplementation(libs.spock.spring)
 }
