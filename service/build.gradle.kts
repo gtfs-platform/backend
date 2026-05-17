@@ -10,4 +10,5 @@ dependencies {
 
     testImplementation(testFixtures(project(":domain")))
     testImplementation(testFixtures(project(":infrastructure")))
+    testImplementation(testFixtures(project(":external-service")))
 }
