@@ -34,6 +34,7 @@ dependencyResolutionManagement {
             library("spring-boot-jooq", "org.springframework.boot", "spring-boot-starter-jooq").withoutVersion()
             library("spring-boot-cache", "org.springframework.boot", "spring-boot-starter-cache").withoutVersion()
             library("spring-boot-test", "org.springframework.boot", "spring-boot-starter-test").withoutVersion()
+            library("spring-boot-test-mvc", "org.springframework.boot", "spring-boot-webmvc-test").withoutVersion()
 
             // Database
             library("jooq-codegen", "org.jooq", "jooq-codegen").versionRef("jooq")

@@ -50,6 +50,7 @@ configure(subprojects.filter { it.name in springModules }) {
     dependencies {
         add("implementation", platform(springBom))
         add("annotationProcessor", platform(springBom))
+        add("testImplementation", platform(springBom))
         add("compileOnly", lombok)
         add("annotationProcessor", lombok)
     }

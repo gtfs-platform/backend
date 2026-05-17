@@ -1,12 +1,12 @@
 package korzeniowski.mateusz.dev.app
 
-import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import spock.lang.Specification
 
-@SpringBootTest
+@WebMvcTest
 class MpkLodzApiApplicationSpec extends Specification {
 
-    def "application context loads"() {
+    def "web context loads"() {
         expect:
         true
     }

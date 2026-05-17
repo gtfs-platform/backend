@@ -55,7 +55,7 @@ root
 
 **Controllers are thin.** Validate input → call one service method → return DTO.
 
-**Schedulers are dumb.** `@Scheduled` tasks in `external-service` fetch and push data only. Business logic stays in `service`.
+**Schedulers are dumb.** Each `@Scheduled` task lives in the module whose service it triggers — never in `app`. The task itself only calls one method and returns; all logic stays in the service being called.
 
 **Structured concurrency for RT feeds.** Three GTFS-RT feeds fetched in parallel using `StructuredTaskScope.ShutdownOnFailure`.
 

@@ -1,6 +1,5 @@
-package korzeniowski.mateusz.dev.app.scheduler;
+package korzeniowski.mateusz.dev.service.gtfs;
 
-import korzeniowski.mateusz.dev.service.gtfs.GtfsStaticImportService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
