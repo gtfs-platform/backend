@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mpk_lodz
+    username: mpk_lodz_user
+    password: 2137
+    driver-class-name: org.postgresql.Driver
+
+gtfs:
+  import:
+    cron: "0 */2 * * * * "
+  base-url: https://otwarte.miasto.lodz.pl
+  feeds:
+    static-path: /wp-content/uploads/2025/06/GTFS.zip
+    trip-updates-path: /wp-content/uploads/trip_updates.bin
+    vehicle-positions-path: /wp-content/uploads/vehicle_positions.bin
+    alerts-path: /wp-content/uploads/alerts.bin

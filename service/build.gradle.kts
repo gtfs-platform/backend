@@ -4,6 +4,10 @@ dependencies {
     implementation(project(":external-service"))
     implementation(project(":common"))
 
+    implementation(libs.spring.boot.starter)
+    implementation(libs.commons.csv)
+    implementation(libs.spring.tx)
+
     testImplementation(testFixtures(project(":domain")))
     testImplementation(testFixtures(project(":infrastructure")))
 }

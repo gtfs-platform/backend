@@ -2,10 +2,9 @@
 
 Public transit app consuming GTFS (static) and GTFS-RT (realtime) feeds. Java 25 + Spring Boot 4 backend, mobile frontend (out of scope).
 
-**Reference implementation:** Łódź, Poland open data feeds.
-**Design goal:** City-agnostic architecture. GTFS provider is configurable; switching from Łódź to Warsaw (or any GTFS-compliant city) requires only configuration changes, not code changes.
+**Design goal:** City-agnostic — switching cities requires only config changes, not code changes.
 
-For module-level details see `docs/` directory.
+For feature-level details see `docs/`.
 
 ---
 
@@ -13,12 +12,13 @@ For module-level details see `docs/` directory.
 
 - **Language:** Java 25 (LTS), virtual threads enabled
 - **Framework:** Spring Boot 4.x
-- **Build:** Gradle multi-project (Kotlin DSL) with Version Catalog (`gradle/libs.versions.toml`)
+- **Build:** Gradle multi-project (Kotlin DSL) + inline Version Catalog (`settings.gradle.kts`)
 - **Database:** PostgreSQL + Flyway migrations
-- **DB access:** jOOQ — generated DSL from Flyway migration scripts, no JPA
+- **DB access:** jOOQ (generated DSL from Flyway migrations, no JPA)
 - **Cache:** Caffeine (in-process)
 - **RT parsing:** `gtfs-realtime-bindings` (Protocol Buffers)
-- **Tests:** Spock (Groovy), Testcontainers; test data via shared Test Fixtures
+- **Tests:** Spock (Groovy), Testcontainers, shared Test Fixtures
+- **Boilerplate:** Lombok (`compileOnly`)
 
 ---
 
@@ -35,6 +35,7 @@ root
 ```
 
 **Dependency rules** (strictly enforced via Gradle):
+
 - `domain` → nothing internal
 - `common` → nothing internal
 - `infrastructure` → `domain`, `common`
@@ -44,49 +45,23 @@ root
 
 ---
 
-## Gradle Build Conventions
-
-- `gradle/libs.versions.toml` — single source of truth for all dependency versions and aliases.
-  Module `build.gradle.kts` files reference aliases only (e.g. `libs.jooq`, `libs.spring.boot.starter.web`),
-  never hardcoded version strings.
-- Root `build.gradle.kts` — shared config applied to all subprojects: Java 25 toolchain,
-  common test setup, shared plugins (e.g. `jacoco`).
-- Each module `build.gradle.kts` declares only what that module actually needs.
-
----
-
 ## Core Architectural Decisions
 
-**Domain is framework-free.** No Spring, no jOOQ, no Jackson in `domain`. Testable
-without application context.
+**Domain is framework-free.** No Spring, no jOOQ, no Jackson in `domain`.
 
-**No JPA.** jOOQ only. GTFS is relational and query-heavy; ORM abstractions hurt here.
-jOOQ DSL is generated from the live schema produced by Flyway migration scripts.
+**No JPA.** jOOQ only. Generated DSL from the live Flyway schema.
 
-**Cache is the read path.** Static GTFS data is warmed into Caffeine on startup from
-PostgreSQL. Controllers never query the DB directly at runtime — always via cache.
-RT data (delays, positions) is refreshed by a background scheduler into a separate
-short-TTL cache partition.
+**Cache is the read path.** GTFS data warmed into Caffeine on startup. Controllers never hit the DB at runtime — always via cache. RT data refreshed by a background scheduler into a short-TTL cache partition.
 
 **Controllers are thin.** Validate input → call one service method → return DTO.
-No business logic in `app`.
 
-**Schedulers are dumb.** All `@Scheduled` tasks live in `external-service`, fetch and
-push data, return void. Business logic stays in `service`.
+**Schedulers are dumb.** Each `@Scheduled` task lives in the module whose service it triggers — never in `app`. The task itself only calls one method and returns; all logic stays in the service being called.
 
-**Structured concurrency for RT feeds.** Three GTFS-RT feeds are fetched in parallel
-using `StructuredTaskScope.ShutdownOnFailure`.
+**Structured concurrency for RT feeds.** Three GTFS-RT feeds fetched in parallel using `StructuredTaskScope.ShutdownOnFailure`.
+
+**DB stores raw GTFS only.** No domain aggregates in the DB. Repositories map raw rows to domain types; Caffeine holds the aggregates the API serves.
 
 ---
-
-## City-Agnostic Design
-
-**GTFS feeds are external configurations, not hardcoded assumptions.**
-
-- Feed URLs (static zip, RT endpoints) live in `application-{profile}.yaml`, not in code.
-- Domain model (`Stop`, `Trip`, `Route`) is GTFS-spec-compliant, not Łódź-specific.
-- No city names in package structure, class names, or database schema.
-- Switching cities = change config (feed URLs), re-import static GTFS, restart schedulers.
 
 ## Domain Conventions
 
@@ -96,43 +71,65 @@ using `StructuredTaskScope.ShutdownOnFailure`.
 
 ---
 
+## Lombok Conventions
+
+- Lombok in Spring modules only (`app`, `service`, `infrastructure`, `external-service`). Not in `domain` or `common`.
+- `@RequiredArgsConstructor` — preferred constructor injection.
+- Never `@Data`, `@Value`, `@Builder` on domain objects — use records.
+- `@Getter`/`@Setter` only on mutable `@ConfigurationProperties` beans.
+
+---
+
+## Gradle Conventions
+
+- `settings.gradle.kts` inline version catalog — single source of truth for all versions and aliases. Never hardcode versions in `build.gradle.kts`.
+- Each module declares only its own direct dependencies.
+
+---
+
 ## Configuration Conventions
 
-- `application.yaml` — environment-agnostic defaults only. No datasource's, no environment-specific values, no secrets.
+- `application.yaml` — environment-agnostic defaults only. No datasource's, no secrets.
 - `application-{profile}.yaml` — all environment-specific config. Profiles: `dev`, `test`, `prod`.
-- Datasources (PostgreSQL URL, credentials) are configured per-profile only, never in base `application.yaml`.
-- Secrets and credentials are never committed. Use environment variables or external secret stores.
+- Secrets never committed — use environment variables.
 
 ---
 
 ## Testing Conventions
 
-- **Spock** for all tests (unit plus integration). Groovy spec files in `src/test/groovy`.
-- **Test Fixtures** (`java-test-fixtures` Gradle plugin) per module for shared test data.
-  Fixtures contain pre-built domain objects and jOOQ records; never duplicated across specs.
-- **Testcontainers** for integration tests that hit PostgreSQL.
+- Spock for all tests. Groovy spec files in `src/test/groovy`.
+- Test Fixtures plugin per module for shared test data — never duplicated across specs.
+- Testcontainers for integration tests hitting PostgreSQL.
 - Unit tests must not start in a Spring context.
 
 ---
 
-## Data Sources (Łódź GTFS)
+## Code Style
 
-| Feed                    | Format      | Update cadence        |
-|-------------------------|-------------|-----------------------|
-| Static GTFS             | zip (~5 MB) | Daily                 |
-| `trip_updates.bin`      | Protobuf RT | Polled every ~15–30 s |
-| `vehicle_positions.bin` | Protobuf RT | Polled every ~15–30 s |
-| `alerts.bin`            | Protobuf RT | Polled every ~15–30 s |
+- No blank line after opening `{`.
+- One blank line before closing `}`.
+- No single-letter or abbreviated variable names. Full descriptive names: loop index → `offset`, entity params → full noun (`agency`, `stopTime`).
 
 ---
 
 ## Agent Constraints
 
-- NEVER execute git commands (commit, push, pull)
+- NEVER execute git commands (commit, push, pull, etc.)
 - NEVER run builds, tests, or CLI commands (gradle, java, etc.)
 - NEVER run linters or formatters
+- NEVER search for files or read files speculatively — if a file is needed and not in context, ask the user to add it
+- NEVER read a whole file when only a section is needed — ask the user to provide the relevant part
+- Do not re-read a file just edited — the tool tracks state
 
 ---
 
-## Out of Scope (for now)
+## Runtime Constraints
+
+- **Heap budget:** 2–3 GB (`-Xmx2g`/`-Xmx3g`) on a 12 GB VPS shared with OS and CI.
+- Do not hold large GTFS entity lists in Caffeine. Cache compact domain objects only.
+
+---
+
+## Out of Scope
+
 Authentication, frontend, Docker, push notifications, historical analytics.

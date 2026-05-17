@@ -1,15 +1,17 @@
 plugins {
     alias(libs.plugins.spring.boot)
-    alias(libs.plugins.spring.dependency.management)
 }
 
 dependencies {
-    implementation(platform(libs.spring.boot.bom))
-
     implementation(project(":service"))
     implementation(project(":common"))
 
     implementation(libs.spring.boot.web)
-    testImplementation(libs.spring.boot.test)
+
+    runtimeOnly(libs.postgresql.jdbc)
+    runtimeOnly(libs.flyway.core)
+    runtimeOnly(libs.flyway.postgresql)
+
+    testImplementation(libs.spring.boot.test.mvc)
     testImplementation(libs.spock.spring)
 }
