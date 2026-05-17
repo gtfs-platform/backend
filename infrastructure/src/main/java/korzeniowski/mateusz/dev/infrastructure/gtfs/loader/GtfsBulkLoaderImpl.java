@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.service.gtfs;
+package korzeniowski.mateusz.dev.infrastructure.gtfs.loader;
 
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.AgencyEntity;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.CalendarDateEntity;
@@ -28,11 +28,11 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
-import static korzeniowski.mateusz.dev.service.gtfs.GtfsCopyFormat.*;
+import static korzeniowski.mateusz.dev.infrastructure.gtfs.loader.GtfsCopyFormat.*;
 
 @Component
 @RequiredArgsConstructor
-public class GtfsBulkLoader {
+public class GtfsBulkLoaderImpl implements GtfsBulkLoader {
     private static final String COPY_AGENCY =
             "COPY agency (agency_id, agency_name, agency_url, agency_timezone, agency_lang, agency_phone, agency_fare_url, agency_email) FROM STDIN (NULL '\\N')";
     private static final String COPY_ROUTES =

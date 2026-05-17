@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.service.gtfs;
+package korzeniowski.mateusz.dev.infrastructure.gtfs.loader;
 
 import java.time.Duration;
 import java.time.LocalDate;

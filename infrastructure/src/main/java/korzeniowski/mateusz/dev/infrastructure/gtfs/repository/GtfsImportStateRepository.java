@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.infrastructure.gtfs;
+package korzeniowski.mateusz.dev.infrastructure.gtfs.repository;
 
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.GtfsImportStateEntity;
 import lombok.RequiredArgsConstructor;

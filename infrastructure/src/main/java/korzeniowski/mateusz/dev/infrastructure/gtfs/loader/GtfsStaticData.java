@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.service.gtfs;
+package korzeniowski.mateusz.dev.infrastructure.gtfs.loader;
 
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.AgencyEntity;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.CalendarDateEntity;

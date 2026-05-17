@@ -9,7 +9,7 @@ import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.ShapeEntity;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.StopEntity;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.StopTimeEntity;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.TripEntity;
-import korzeniowski.mateusz.dev.service.gtfs.GtfsStaticData;
+import korzeniowski.mateusz.dev.infrastructure.gtfs.loader.GtfsStaticData;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Component;

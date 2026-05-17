@@ -14,7 +14,7 @@ dependencies {
     implementation(libs.spring.boot.jooq)
     implementation(libs.flyway.core)
     runtimeOnly(libs.flyway.postgresql)
-    runtimeOnly(libs.postgresql.jdbc)
+    implementation(libs.postgresql.jdbc)
 
     jooqGenerator(libs.postgresql.jdbc)
 

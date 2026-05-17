@@ -2,7 +2,8 @@ package korzeniowski.mateusz.dev.service.gtfs;
 
 import korzeniowski.mateusz.dev.external.file.FileDownloader;
 import korzeniowski.mateusz.dev.external.web.config.RestClientProperties;
-import korzeniowski.mateusz.dev.infrastructure.gtfs.GtfsImportStateRepository;
+import korzeniowski.mateusz.dev.infrastructure.gtfs.loader.GtfsBulkLoader;
+import korzeniowski.mateusz.dev.infrastructure.gtfs.repository.GtfsImportStateRepository;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.GtfsImportStateEntity;
 import korzeniowski.mateusz.dev.service.gtfs.parser.GtfsStaticParser;
 import lombok.RequiredArgsConstructor;
