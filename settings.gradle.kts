@@ -9,6 +9,10 @@ include(
     "service",
 )
 
+val flywayVersion: String = providers.gradleProperty("flywayVersion").get()
+val testcontainersVersion: String = providers.gradleProperty("testcontainersVersion").get()
+val postgresqlVersion: String = providers.gradleProperty("postgresqlVersion").get()
+
 dependencyResolutionManagement {
     versionCatalogs {
         create("libs") {
@@ -16,12 +20,12 @@ dependencyResolutionManagement {
             version("lombok", "1.18.36")
             version("jooq", "3.21.1")
             version("jooq-plugin", "10.1")
-            version("flyway", "11.14.1")
+            version("flyway", flywayVersion)
             version("caffeine", "3.1.8")
             version("commons-csv", "1.11.0")
             version("spock", "2.4-groovy-5.0")
-            version("testcontainers", "1.20.4")
-            version("postgresql", "42.7.10")
+            version("testcontainers", testcontainersVersion)
+            version("postgresql", postgresqlVersion)
 
             plugin("spring-boot", "org.springframework.boot").versionRef("spring-boot")
             plugin("jooq-codegen", "nu.studer.jooq").versionRef("jooq-plugin")
@@ -58,7 +62,7 @@ dependencyResolutionManagement {
             library("spock-core", "org.spockframework", "spock-core").versionRef("spock")
             library("spock-spring", "org.spockframework", "spock-spring").versionRef("spock")
             library("testcontainers-core", "org.testcontainers", "testcontainers").versionRef("testcontainers")
-            library("testcontainers-postgresql", "org.testcontainers", "postgresql").versionRef("testcontainers")
+            library("testcontainers-postgresql", "org.testcontainers", "testcontainers-postgresql").versionRef("testcontainers")
             library("junit-platform-launcher", "org.junit.platform", "junit-platform-launcher").withoutVersion()
 
             // BOM
@@ -69,4 +73,10 @@ dependencyResolutionManagement {
 
 gradle.beforeProject {
     buildscript.repositories.mavenCentral()
+    if (name == "infrastructure") {
+        buildscript.dependencies.add("classpath", "org.testcontainers:testcontainers-postgresql:$testcontainersVersion")
+        buildscript.dependencies.add("classpath", "org.flywaydb:flyway-core:$flywayVersion")
+        buildscript.dependencies.add("classpath", "org.flywaydb:flyway-database-postgresql:$flywayVersion")
+        buildscript.dependencies.add("classpath", "org.postgresql:postgresql:$postgresqlVersion")
+    }
 }

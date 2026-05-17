@@ -2,10 +2,6 @@ plugins {
     alias(libs.plugins.jooq.codegen)
 }
 
-val dbUrl = property("codegen.db.url") as String
-val dbUser = property("codegen.db.user") as String
-val dbPassword = property("codegen.db.password") as String
-
 dependencies {
     implementation(project(":domain"))
     implementation(project(":common"))
@@ -25,12 +21,6 @@ jooq {
     configurations {
         create("main") {
             jooqConfiguration.apply {
-                jdbc.apply {
-                    driver = "org.postgresql.Driver"
-                    url = dbUrl
-                    user = dbUser
-                    password = dbPassword
-                }
                 generator.apply {
                     name = "org.jooq.codegen.JavaGenerator"
                     database.apply {
@@ -54,6 +44,39 @@ jooq {
     }
 }
 
+val codegenConfig: org.jooq.meta.jaxb.Configuration = extensions.getByType<nu.studer.gradle.jooq.JooqExtension>()
+    .configurations.getByName("main")
+    .jooqConfiguration
+
 tasks.named<nu.studer.gradle.jooq.JooqGenerate>("generateJooq") {
+    notCompatibleWithConfigurationCache("Uses Testcontainers at execution time")
+
     inputs.files(fileTree("src/main/resources/db/migration"))
+
+    doFirst {
+        val container =
+            org.testcontainers.postgresql.PostgreSQLContainer(
+                org.testcontainers.utility.DockerImageName.parse("postgres:17-alpine")
+            ).apply {
+                start()
+            }
+        extra["codegenContainer"] = container
+
+        org.flywaydb.core.Flyway.configure()
+            .dataSource(container.jdbcUrl, container.username, container.password)
+            .locations("filesystem:${projectDir}/src/main/resources/db/migration")
+            .load()
+            .migrate()
+
+        codegenConfig.jdbc = org.jooq.meta.jaxb.Jdbc().apply {
+            driver = "org.postgresql.Driver"
+            url = container.jdbcUrl
+            user = container.username
+            password = container.password
+        }
+    }
+
+    doLast {
+        (extra.properties["codegenContainer"] as org.testcontainers.postgresql.PostgreSQLContainer).stop()
+    }
 }
