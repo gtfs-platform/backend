@@ -110,6 +110,7 @@ Each module has three source sets:
 
 - Every spec lives in the **same package** as the class under test.
 - Spec classes are named `<ClassName>Spec`.
+- The class under test is assigned to a field named `underTest` annotated with `@Subject`.
 - Feature method names are full English sentences: `def "should return stop when id is valid"`.
 
 ### Unit Tests
@@ -123,6 +124,9 @@ Each module has three source sets:
 - Contain pre-built domain objects, factory methods, and constants reused across specs.
 - No test logic, no assertions, no Spock lifecycle methods (`setup`, `cleanup`, etc.).
 - Shared across modules via the `java-test-fixtures` Gradle plugin.
+- Fixture classes are named `<ClassName>TestFixtures` (plural).
+- Expose named factory methods for distinct scenarios: `valid()`, `withoutCachingHeaders()`, etc.
+- Use Groovy `tap` for mutable objects; for immutable records, use plain constructor calls in factory methods.
 
 ### Integration Tests (future — `app` module only)
 

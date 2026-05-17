@@ -38,6 +38,7 @@ subprojects {
 
     dependencies {
         add("testImplementation", spockCore)
+        add("testFixturesImplementation", spockCore)
         add("testRuntimeOnly", junitLauncher)
     }
 
