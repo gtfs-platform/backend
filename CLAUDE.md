@@ -12,7 +12,7 @@ For feature-level details see `docs/`.
 
 - **Language:** Java 25 (LTS), virtual threads enabled
 - **Framework:** Spring Boot 4.x
-- **Build:** Gradle multi-project (Kotlin DSL) + Version Catalog (`gradle/libs.versions.toml`)
+- **Build:** Gradle multi-project (Kotlin DSL) + inline Version Catalog (`settings.gradle.kts`)
 - **Database:** PostgreSQL + Flyway migrations
 - **DB access:** jOOQ (generated DSL from Flyway migrations, no JPA)
 - **Cache:** Caffeine (in-process)
@@ -82,7 +82,7 @@ root
 
 ## Gradle Conventions
 
-- `gradle/libs.versions.toml` — single source of truth for versions and aliases. Never hardcode versions in `build.gradle.kts`.
+- `settings.gradle.kts` inline version catalog — single source of truth for all versions and aliases. Never hardcode versions in `build.gradle.kts`.
 - Each module declares only its own direct dependencies.
 
 ---
