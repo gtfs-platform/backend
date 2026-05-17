@@ -125,8 +125,9 @@ Each module has three source sets:
 - No test logic, no assertions, no Spock lifecycle methods (`setup`, `cleanup`, etc.).
 - Shared across modules via the `java-test-fixtures` Gradle plugin.
 - Fixture classes are named `<ClassName>TestFixtures` (plural).
-- Expose named factory methods for distinct scenarios: `valid()`, `withoutCachingHeaders()`, etc.
-- Use Groovy `tap` for mutable objects; for immutable records, use plain constructor calls in factory methods.
+- For immutable records: expose `static final` constants named `ENTITY_1`, `ENTITY_2`, etc. (e.g. `AGENCY_1`, `STOP_TIME_2`). Records have no mutable state, so constants are safe to share across tests.
+- For mutable objects: use factory methods with `tap` to return fresh instances per call.
+- Descriptive suffix constants are allowed for special scenarios: `DOWNLOADED_FILE_WITHOUT_CACHING_HEADERS`.
 
 ### Integration Tests (future — `app` module only)
 
