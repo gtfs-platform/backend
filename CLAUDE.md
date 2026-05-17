@@ -97,10 +97,37 @@ root
 
 ## Testing Conventions
 
-- Spock for all tests. Groovy spec files in `src/test/groovy`.
-- Test Fixtures plugin per module for shared test data — never duplicated across specs.
-- Testcontainers for integration tests hitting PostgreSQL.
-- Unit tests must not start in a Spring context.
+### Source Layout
+
+Each module has three source sets:
+- `src/main/` — production code
+- `src/test/groovy/` — Spock specs
+- `src/testFixtures/groovy/` — shared fixtures (pre-built domain objects, factory methods, constants)
+
+`app` additionally reserves `src/integrationTest/groovy/` for future Spring context tests (not yet active).
+
+### Spec Placement and Naming
+
+- Every spec lives in the **same package** as the class under test.
+- Spec classes are named `<ClassName>Spec`.
+- Feature method names are full English sentences: `def "should return stop when id is valid"`.
+
+### Unit Tests
+
+- No Spring context — no `@SpringBootTest`, no `@SpringRunner`.
+- Use Spock's native `Mock()`, `Stub()`, `Spy()` — never Mockito.
+- No I/O, no filesystem, no network.
+
+### testFixtures
+
+- Contain pre-built domain objects, factory methods, and constants reused across specs.
+- No test logic, no assertions, no Spock lifecycle methods (`setup`, `cleanup`, etc.).
+- Shared across modules via the `java-test-fixtures` Gradle plugin.
+
+### Integration Tests (future — `app` module only)
+
+- Testcontainers for PostgreSQL. Full Spring context via `@SpringBootTest`.
+- Live in `src/integrationTest/groovy/` under the `app` module.
 
 ---
 
