@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.spring.boot)
+    id("integration-test")
 }
 
 dependencies {
