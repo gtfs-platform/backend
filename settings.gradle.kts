@@ -1,3 +1,5 @@
+includeBuild("build-logic")
+
 rootProject.name = "mpk-lodz-api"
 
 include(
@@ -68,15 +70,5 @@ dependencyResolutionManagement {
             // BOM
             library("spring-boot-bom", "org.springframework.boot", "spring-boot-dependencies").versionRef("spring-boot")
         }
-    }
-}
-
-gradle.beforeProject {
-    buildscript.repositories.mavenCentral()
-    if (name == "infrastructure") {
-        buildscript.dependencies.add("classpath", "org.testcontainers:testcontainers-postgresql:$testcontainersVersion")
-        buildscript.dependencies.add("classpath", "org.flywaydb:flyway-core:$flywayVersion")
-        buildscript.dependencies.add("classpath", "org.flywaydb:flyway-database-postgresql:$flywayVersion")
-        buildscript.dependencies.add("classpath", "org.postgresql:postgresql:$postgresqlVersion")
     }
 }

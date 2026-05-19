@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.jooq.codegen)
+    id("shared-postgres")
 }
 
 dependencies {
@@ -48,35 +49,29 @@ val codegenConfig: org.jooq.meta.jaxb.Configuration = extensions.getByType<nu.st
     .configurations.getByName("main")
     .jooqConfiguration
 
+val sharedPostgres = SharedPostgresService.register(project)
+
 tasks.named<nu.studer.gradle.jooq.JooqGenerate>("generateJooq") {
     notCompatibleWithConfigurationCache("Uses Testcontainers at execution time")
 
     inputs.files(fileTree("src/main/resources/db/migration"))
 
+    usesService(sharedPostgres)
+
     doFirst {
-        val container =
-            org.testcontainers.postgresql.PostgreSQLContainer(
-                org.testcontainers.utility.DockerImageName.parse("postgres:17-alpine")
-            ).apply {
-                start()
-            }
-        extra["codegenContainer"] = container
+        val service = sharedPostgres.get()
 
         org.flywaydb.core.Flyway.configure()
-            .dataSource(container.jdbcUrl, container.username, container.password)
+            .dataSource(service.jdbcUrl, service.username, service.password)
             .locations("filesystem:${projectDir}/src/main/resources/db/migration")
             .load()
             .migrate()
 
         codegenConfig.jdbc = org.jooq.meta.jaxb.Jdbc().apply {
             driver = "org.postgresql.Driver"
-            url = container.jdbcUrl
-            user = container.username
-            password = container.password
+            url = service.jdbcUrl
+            user = service.username
+            password = service.password
         }
-    }
-
-    doLast {
-        (extra.properties["codegenContainer"] as org.testcontainers.postgresql.PostgreSQLContainer).stop()
     }
 }

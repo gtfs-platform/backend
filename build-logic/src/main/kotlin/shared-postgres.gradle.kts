@@ -1,0 +1,1 @@
+SharedPostgresService.register(project)
