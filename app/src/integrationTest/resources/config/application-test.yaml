@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+
+gtfs:
+  import:
+    cron: "-"
+  base-url: http://localhost
+  feeds:
+    static-path: /gtfs/static.zip
+    trip-updates-path: /gtfs/trip-updates.bin
+    vehicle-positions-path: /gtfs/vehicle-positions.bin
+    alerts-path: /gtfs/alerts.bin
