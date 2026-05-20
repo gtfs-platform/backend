@@ -1,6 +1,18 @@
+buildscript {
+    repositories { mavenCentral() }
+    val props = java.util.Properties().apply {
+        java.io.FileInputStream(project.rootDir.resolve("gradle.properties")).use { load(it) }
+    }
+    dependencies {
+        classpath("org.testcontainers:testcontainers-postgresql:${props["testcontainersVersion"]}")
+        classpath("org.flywaydb:flyway-core:${props["flywayVersion"]}")
+        classpath("org.flywaydb:flyway-database-postgresql:${props["flywayVersion"]}")
+        classpath("org.postgresql:postgresql:${props["postgresqlVersion"]}")
+    }
+}
+
 plugins {
     alias(libs.plugins.jooq.codegen)
-    id("shared-postgres")
 }
 
 dependencies {
@@ -49,29 +61,38 @@ val codegenConfig: org.jooq.meta.jaxb.Configuration = extensions.getByType<nu.st
     .configurations.getByName("main")
     .jooqConfiguration
 
-val sharedPostgres = SharedPostgresService.register(project)
+var pgContainer: org.testcontainers.postgresql.PostgreSQLContainer? = null
+
+val stopPostgres by tasks.registering {
+    notCompatibleWithConfigurationCache("Stops Testcontainers PostgreSQL after generateJooq")
+    doLast {
+        pgContainer?.stop()
+        pgContainer = null
+    }
+}
 
 tasks.named<nu.studer.gradle.jooq.JooqGenerate>("generateJooq") {
     notCompatibleWithConfigurationCache("Uses Testcontainers at execution time")
-
     inputs.files(fileTree("src/main/resources/db/migration"))
-
-    usesService(sharedPostgres)
+    finalizedBy(stopPostgres)
 
     doFirst {
-        val service = sharedPostgres.get()
+        val container = org.testcontainers.postgresql.PostgreSQLContainer(
+            org.testcontainers.utility.DockerImageName.parse("postgres:17-alpine")
+        ).also { it.start() }
+        pgContainer = container
 
         org.flywaydb.core.Flyway.configure()
-            .dataSource(service.jdbcUrl, service.username, service.password)
+            .dataSource(container.jdbcUrl, container.username, container.password)
             .locations("filesystem:${projectDir}/src/main/resources/db/migration")
             .load()
             .migrate()
 
         codegenConfig.jdbc = org.jooq.meta.jaxb.Jdbc().apply {
             driver = "org.postgresql.Driver"
-            url = service.jdbcUrl
-            user = service.username
-            password = service.password
+            url = container.jdbcUrl
+            user = container.username
+            password = container.password
         }
     }
 }

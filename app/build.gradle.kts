@@ -1,6 +1,23 @@
 plugins {
     alias(libs.plugins.spring.boot)
-    id("integration-test")
+}
+
+val integrationTest: SourceSet by sourceSets.creating {
+    compileClasspath += sourceSets.getByName("main").output
+    runtimeClasspath += output + compileClasspath
+}
+
+configurations[integrationTest.implementationConfigurationName]
+    .extendsFrom(configurations[sourceSets.getByName("test").implementationConfigurationName])
+configurations[integrationTest.runtimeOnlyConfigurationName]
+    .extendsFrom(configurations[sourceSets.getByName("test").runtimeOnlyConfigurationName])
+
+tasks.register("integrationTest", Test::class.java) {
+    group = "verification"
+    testClassesDirs = integrationTest.output.classesDirs
+    classpath = integrationTest.runtimeClasspath
+    useJUnitPlatform()
+    shouldRunAfter(tasks.named("test"))
 }
 
 dependencies {
@@ -15,4 +32,7 @@ dependencies {
 
     testImplementation(libs.spring.boot.test.mvc)
     testImplementation(libs.spock.spring)
+
+    "integrationTestImplementation"(libs.testcontainers.postgresql)
+    "integrationTestImplementation"(libs.spring.boot.testcontainers)
 }
