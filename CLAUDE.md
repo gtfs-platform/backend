@@ -129,10 +129,19 @@ Each module has three source sets:
 - For mutable objects: use factory methods with `tap` to return fresh instances per call.
 - Descriptive suffix constants are allowed for special scenarios: `DOWNLOADED_FILE_WITHOUT_CACHING_HEADERS`.
 
-### Integration Tests (future — `app` module only)
+### Spring Integration Tests (`app` module only)
 
 - Testcontainers for PostgreSQL. Full Spring context via `@SpringBootTest`.
 - Live in `src/integrationTest/groovy/` under the `app` module.
+- TC container managed by Spring via `TestContainersConfig` (`@TestConfiguration` + `@ServiceConnection`). No manual container lifecycle code in specs.
+
+### Non-Spring Integration Tests (`infrastructure` module)
+
+- Tests that hit PostgreSQL directly (no Spring context) — jOOQ repositories, bulk loaders.
+- Live in `src/test/groovy/` of the owning module.
+- Extend `PostgresSpec` (in `korzeniowski.mateusz.dev.infrastructure`), which provides a `@Shared` container, Flyway migrations, and a `DSLContext`. No setup boilerplate in the spec itself.
+- `PostgresSpec` is the one exception to the "no base classes" rule — it exists solely to eliminate identical `setupSpec`/`cleanupSpec` across DB-hitting specs in the same module.
+- One container per spec class (via `@Shared`), not one per test method. Use `setup()` to truncate relevant tables between feature methods when tests write data.
 
 ---
 

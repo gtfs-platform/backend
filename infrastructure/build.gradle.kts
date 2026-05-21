@@ -28,6 +28,7 @@ dependencies {
     jooqGenerator(libs.postgresql.jdbc)
 
     testImplementation(testFixtures(project(":domain")))
+    testImplementation(libs.testcontainers.postgresql)
 }
 
 jooq {
