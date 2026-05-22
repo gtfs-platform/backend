@@ -1,6 +1,6 @@
 package korzeniowski.mateusz.dev.infrastructure.gtfs.repository;
 
-import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.GtfsImportStateEntity;
+import korzeniowski.mateusz.dev.infrastructure.gtfs.GtfsImportState;
 import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
@@ -15,11 +15,11 @@ public class JooqGtfsImportStateRepository implements GtfsImportStateRepository 
     private final DSLContext dsl;
 
     @Override
-    public Optional<GtfsImportStateEntity> findByFeedPath(String feedPath) {
+    public Optional<GtfsImportState> findByFeedPath(String feedPath) {
         return dsl.select(GTFS_IMPORT_STATE.ETAG, GTFS_IMPORT_STATE.LAST_MODIFIED)
                 .from(GTFS_IMPORT_STATE)
                 .where(GTFS_IMPORT_STATE.FEED_PATH.eq(feedPath))
-                .fetchOptional(record -> new GtfsImportStateEntity(
+                .fetchOptional(record -> new GtfsImportState(
                         record.get(GTFS_IMPORT_STATE.ETAG),
                         record.get(GTFS_IMPORT_STATE.LAST_MODIFIED)
                 ));

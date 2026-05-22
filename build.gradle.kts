@@ -30,6 +30,10 @@ subprojects {
     apply(plugin = "jacoco")
     apply(plugin = "java-test-fixtures")
 
+    tasks.named("check") {
+        dependsOn(tasks.withType<Test>())
+    }
+
     configure<JavaPluginExtension> {
         toolchain {
             languageVersion = JavaLanguageVersion.of(25)

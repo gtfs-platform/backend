@@ -4,7 +4,7 @@ import korzeniowski.mateusz.dev.external.file.FileDownloader;
 import korzeniowski.mateusz.dev.external.web.config.RestClientProperties;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.loader.GtfsBulkLoader;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.repository.GtfsImportStateRepository;
-import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.GtfsImportStateEntity;
+import korzeniowski.mateusz.dev.infrastructure.gtfs.GtfsImportState;
 import korzeniowski.mateusz.dev.service.gtfs.parser.GtfsStaticParser;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -34,8 +34,8 @@ public class GtfsStaticImportServiceImpl implements GtfsStaticImportService {
         var state = importStateRepository.findByFeedPath(path);
         var fileData = fileDownloader.downloadIfModified(
                 path,
-                state.map(GtfsImportStateEntity::etag).orElse(null),
-                state.map(GtfsImportStateEntity::lastModified).orElse(null)
+                state.map(GtfsImportState::etag).orElse(null),
+                state.map(GtfsImportState::lastModified).orElse(null)
         );
         stopWatch.stop();
 
