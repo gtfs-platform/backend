@@ -63,20 +63,11 @@ dependencyResolutionManagement {
             library("spock-spring", "org.spockframework", "spock-spring").versionRef("spock")
             library("testcontainers-core", "org.testcontainers", "testcontainers").versionRef("testcontainers")
             library("testcontainers-postgresql", "org.testcontainers", "testcontainers-postgresql").versionRef("testcontainers")
+            library("spring-boot-testcontainers", "org.springframework.boot", "spring-boot-testcontainers").withoutVersion()
             library("junit-platform-launcher", "org.junit.platform", "junit-platform-launcher").withoutVersion()
 
             // BOM
             library("spring-boot-bom", "org.springframework.boot", "spring-boot-dependencies").versionRef("spring-boot")
         }
-    }
-}
-
-gradle.beforeProject {
-    buildscript.repositories.mavenCentral()
-    if (name == "infrastructure") {
-        buildscript.dependencies.add("classpath", "org.testcontainers:testcontainers-postgresql:$testcontainersVersion")
-        buildscript.dependencies.add("classpath", "org.flywaydb:flyway-core:$flywayVersion")
-        buildscript.dependencies.add("classpath", "org.flywaydb:flyway-database-postgresql:$flywayVersion")
-        buildscript.dependencies.add("classpath", "org.postgresql:postgresql:$postgresqlVersion")
     }
 }

@@ -97,10 +97,51 @@ root
 
 ## Testing Conventions
 
-- Spock for all tests. Groovy spec files in `src/test/groovy`.
-- Test Fixtures plugin per module for shared test data — never duplicated across specs.
-- Testcontainers for integration tests hitting PostgreSQL.
-- Unit tests must not start in a Spring context.
+### Source Layout
+
+Each module has three source sets:
+- `src/main/` — production code
+- `src/test/groovy/` — Spock specs
+- `src/testFixtures/groovy/` — shared fixtures (pre-built domain objects, factory methods, constants)
+
+`app` additionally reserves `src/integrationTest/groovy/` for future Spring context tests (not yet active).
+
+### Spec Placement and Naming
+
+- Every spec lives in the **same package** as the class under test.
+- Spec classes are named `<ClassName>Spec`.
+- The class under test is assigned to a field named `underTest` annotated with `@Subject`.
+- Feature method names are full English sentences: `def "should return stop when id is valid"`.
+
+### Unit Tests
+
+- No Spring context — no `@SpringBootTest`, no `@SpringRunner`.
+- Use Spock's native `Mock()`, `Stub()`, `Spy()` — never Mockito.
+- No I/O, no filesystem, no network.
+
+### testFixtures
+
+- Contain pre-built domain objects, factory methods, and constants reused across specs.
+- No test logic, no assertions, no Spock lifecycle methods (`setup`, `cleanup`, etc.).
+- Shared across modules via the `java-test-fixtures` Gradle plugin.
+- Fixture classes are named `<ClassName>TestFixtures` (plural).
+- For immutable records: expose `static final` constants named `ENTITY_1`, `ENTITY_2`, etc. (e.g. `AGENCY_1`, `STOP_TIME_2`). Records have no mutable state, so constants are safe to share across tests.
+- For mutable objects: use factory methods with `tap` to return fresh instances per call.
+- Descriptive suffix constants are allowed for special scenarios: `DOWNLOADED_FILE_WITHOUT_CACHING_HEADERS`.
+
+### Spring Integration Tests (`app` module only)
+
+- Testcontainers for PostgreSQL. Full Spring context via `@SpringBootTest`.
+- Live in `src/integrationTest/groovy/` under the `app` module.
+- TC container managed by Spring via `TestContainersConfig` (`@TestConfiguration` + `@ServiceConnection`). No manual container lifecycle code in specs.
+
+### Non-Spring Integration Tests (`infrastructure` module)
+
+- Tests that hit PostgreSQL directly (no Spring context) — jOOQ repositories, bulk loaders.
+- Live in `src/test/groovy/` of the owning module.
+- Extend `PostgresSpec` (in `korzeniowski.mateusz.dev.infrastructure`), which provides a `@Shared` container, Flyway migrations, and a `DSLContext`. No setup boilerplate in the spec itself.
+- `PostgresSpec` is the one exception to the "no base classes" rule — it exists solely to eliminate identical `setupSpec`/`cleanupSpec` across DB-hitting specs in the same module.
+- One container per spec class (via `@Shared`), not one per test method. Use `setup()` to truncate relevant tables between feature methods when tests write data.
 
 ---
 

@@ -1,0 +1,25 @@
+stages:
+  - test
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+test:
+  stage: test
+  tags:
+    - docker
+  image: eclipse-temurin:25-jdk
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - .gradle/caches
+      - .gradle/wrapper
+  script:
+    - ./gradlew check --no-daemon
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - "**/build/test-results/test/TEST-*.xml"
+        - "**/build/test-results/integrationTest/TEST-*.xml"
+    expire_in: 7 days

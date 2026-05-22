@@ -30,6 +30,10 @@ subprojects {
     apply(plugin = "jacoco")
     apply(plugin = "java-test-fixtures")
 
+    tasks.named("check") {
+        dependsOn(tasks.withType<Test>())
+    }
+
     configure<JavaPluginExtension> {
         toolchain {
             languageVersion = JavaLanguageVersion.of(25)
@@ -38,11 +42,20 @@ subprojects {
 
     dependencies {
         add("testImplementation", spockCore)
+        add("testFixturesImplementation", spockCore)
         add("testRuntimeOnly", junitLauncher)
     }
 
     tasks.withType<Test> {
         useJUnitPlatform()
+
+        testLogging {
+            events("passed", "failed", "skipped")
+            exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+            showCauses = true
+            showExceptions = true
+            showStackTraces = false
+        }
     }
 }
 
