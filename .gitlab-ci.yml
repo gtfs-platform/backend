@@ -21,6 +21,7 @@ test:
       - .gradle/caches
       - .gradle/wrapper
   script:
+    - until docker info; do sleep 1; done
     - ./gradlew check --no-daemon
   artifacts:
     when: always
