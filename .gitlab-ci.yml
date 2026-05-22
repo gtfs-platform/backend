@@ -9,6 +9,8 @@ variables:
 
 test:
   stage: test
+  tags:
+    - docker
   image: eclipse-temurin:25-jdk
   services:
     - name: docker:dind
