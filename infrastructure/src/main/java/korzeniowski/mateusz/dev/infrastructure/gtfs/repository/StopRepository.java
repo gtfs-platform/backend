@@ -1,12 +1,10 @@
 package korzeniowski.mateusz.dev.infrastructure.gtfs.repository;
 
-import lombok.RequiredArgsConstructor;
-import org.jooq.DSLContext;
-import org.springframework.stereotype.Repository;
+import korzeniowski.mateusz.dev.domain.gtfs.Stop;
 
-@Repository
-@RequiredArgsConstructor
-public class StopRepository {
-    private final DSLContext dsl;
+import java.util.List;
+
+public interface StopRepository {
+    List<Stop> findAll();
 
 }

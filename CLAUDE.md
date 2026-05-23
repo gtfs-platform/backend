@@ -63,6 +63,34 @@ root
 
 ---
 
+## Cache Strategy
+
+Caffeine holds two categories of entries:
+
+**Startup** — loaded after every feed import, invalidated when a new feed replaces the old one:
+- `stops` — all `Stop` domain objects, keyed by `StopId`
+- `routes` — all `Route` domain objects, keyed by `RouteId`
+
+**Lazy** — populated on the first request, short TTL, queried from DB on miss:
+- `departures:{stopId}:{date}` — departure list for a stop on a given date
+
+---
+
+## Request Flow
+
+```
+Controller → Query object (validated HTTP params)
+           → Service (domain logic, e.g. active service_ids for date)
+           → Filter object (DB query conditions)
+           → Repository (jOOQ) → Domain objects
+           → Caffeine cache
+           → Service → DTO response
+```
+
+`StopId`, `RouteId`, `TripId` wrappers are used in domain and service layers — they prevent accidental argument swapping in multi-ID method signatures.
+
+---
+
 ## Domain Conventions
 
 - Records for all immutable value objects and domain entities.

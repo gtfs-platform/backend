@@ -1,5 +1,7 @@
 package korzeniowski.mateusz.dev.service.gtfs
 
+import korzeniowski.mateusz.dev.service.gtfs.download.GtfsStaticImportServiceImpl
+
 import static korzeniowski.mateusz.dev.external.file.DownloadedFileTestFixtures.DOWNLOADED_FILE_1
 import static korzeniowski.mateusz.dev.external.file.DownloadedFileTestFixtures.ETAG
 import static korzeniowski.mateusz.dev.external.file.DownloadedFileTestFixtures.LAST_MODIFIED

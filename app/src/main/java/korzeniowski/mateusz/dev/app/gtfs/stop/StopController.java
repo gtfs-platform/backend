@@ -1,0 +1,23 @@
+package korzeniowski.mateusz.dev.app.gtfs.stop;
+
+import korzeniowski.mateusz.dev.common.PageRequest;
+import korzeniowski.mateusz.dev.common.PageResponse;
+import korzeniowski.mateusz.dev.service.gtfs.stop.StopApplicationService;
+import korzeniowski.mateusz.dev.service.gtfs.stop.StopResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/stops")
+@RequiredArgsConstructor
+public class StopController {
+    private final StopApplicationService stopApplicationService;
+
+    @GetMapping
+    public PageResponse<StopResponse> findAll(StopFilterPayload filter, StopSortSpec sort, PageRequest pageRequest) {
+        return stopApplicationService.findAll(filter.toFilter(), sort.toSortSpec(), pageRequest.page(), pageRequest.size());
+    }
+
+}
