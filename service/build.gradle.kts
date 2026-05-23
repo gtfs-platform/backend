@@ -9,6 +9,7 @@ dependencies {
     implementation(libs.commons.csv)
     implementation(libs.spring.tx)
 
+    testFixturesImplementation(testFixtures(project(":domain")))
     testImplementation(testFixtures(project(":domain")))
     testImplementation(testFixtures(project(":infrastructure")))
     testImplementation(testFixtures(project(":external-service")))
