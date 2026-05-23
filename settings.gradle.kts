@@ -56,6 +56,9 @@ dependencyResolutionManagement {
             // CSV parsing
             library("commons-csv", "org.apache.commons", "commons-csv").versionRef("commons-csv")
 
+            // Web — version managed by BOM
+            library("spring-web", "org.springframework", "spring-web").withoutVersion()
+
             // Transactions — version managed by BOM
             library("spring-tx", "org.springframework", "spring-tx").withoutVersion()
 

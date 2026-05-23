@@ -92,7 +92,7 @@ class StopDomainServiceSpec extends Specification {
         def sort = new SortSpec<>(null, SortDirection.ASC)
 
         when:
-        def result = underTest.find(stops, StopFilterTestFixtures.EMPTY, sort, 0, 20)
+        def result = underTest.find(stops, StopFilterTestFixtures.EMPTY, sort as SortSpec<StopSortField>, 0, 20)
 
         then:
         result.content()*.name() == ["Łódź Fabryczna", "Manufaktura", "Piotrkowska Centrum"]
