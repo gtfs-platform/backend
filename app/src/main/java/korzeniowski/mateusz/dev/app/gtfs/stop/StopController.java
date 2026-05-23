@@ -1,9 +1,9 @@
-package korzeniowski.mateusz.dev.app.gtfs;
+package korzeniowski.mateusz.dev.app.gtfs.stop;
 
 import korzeniowski.mateusz.dev.common.PageRequest;
 import korzeniowski.mateusz.dev.common.PageResponse;
-import korzeniowski.mateusz.dev.service.gtfs.StopApplicationService;
-import korzeniowski.mateusz.dev.service.gtfs.StopResponse;
+import korzeniowski.mateusz.dev.service.gtfs.stop.StopApplicationService;
+import korzeniowski.mateusz.dev.service.gtfs.stop.StopResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

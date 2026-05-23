@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.service.gtfs;
+package korzeniowski.mateusz.dev.service.gtfs.cache;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import korzeniowski.mateusz.dev.domain.gtfs.Stop;

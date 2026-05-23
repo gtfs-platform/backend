@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.service.gtfs;
+package korzeniowski.mateusz.dev.service.gtfs.stop;
 
 import korzeniowski.mateusz.dev.common.PageResponse;
 import korzeniowski.mateusz.dev.common.SortDirection;

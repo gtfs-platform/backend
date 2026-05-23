@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.service.gtfs;
+package korzeniowski.mateusz.dev.service.gtfs.download;
 
 import korzeniowski.mateusz.dev.external.file.FileDownloader;
 import korzeniowski.mateusz.dev.external.web.config.RestClientProperties;

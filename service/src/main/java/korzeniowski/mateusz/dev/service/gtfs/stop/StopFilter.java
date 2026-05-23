@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.service.gtfs;
+package korzeniowski.mateusz.dev.service.gtfs.stop;
 
 import korzeniowski.mateusz.dev.domain.gtfs.Stop;
 
