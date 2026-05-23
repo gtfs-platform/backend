@@ -21,6 +21,7 @@ dependencies {
 
     implementation(libs.spring.boot.starter)
     implementation(libs.spring.boot.jooq)
+    implementation(libs.caffeine)
     implementation(libs.flyway.core)
     runtimeOnly(libs.flyway.postgresql)
     implementation(libs.postgresql.jdbc)

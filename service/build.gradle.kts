@@ -5,6 +5,7 @@ dependencies {
     implementation(project(":common"))
 
     implementation(libs.spring.boot.starter)
+    implementation(libs.caffeine)
     implementation(libs.commons.csv)
     implementation(libs.spring.tx)
 

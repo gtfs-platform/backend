@@ -34,6 +34,7 @@ dependencyResolutionManagement {
             // Spring Boot starters — version managed by BOM
             library("spring-boot-starter", "org.springframework.boot", "spring-boot-starter").withoutVersion()
             library("spring-boot-web", "org.springframework.boot", "spring-boot-starter-web").withoutVersion()
+            library("spring-boot-validation", "org.springframework.boot", "spring-boot-starter-validation").withoutVersion()
             library("spring-boot-configuration-processor", "org.springframework.boot", "spring-boot-configuration-processor").withoutVersion()
             library("spring-boot-jooq", "org.springframework.boot", "spring-boot-starter-jooq").withoutVersion()
             library("spring-boot-cache", "org.springframework.boot", "spring-boot-starter-cache").withoutVersion()
