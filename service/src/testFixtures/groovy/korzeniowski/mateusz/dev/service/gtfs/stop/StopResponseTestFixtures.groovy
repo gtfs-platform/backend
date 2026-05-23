@@ -1,6 +1,6 @@
 package korzeniowski.mateusz.dev.service.gtfs.stop
 
-import korzeniowski.mateusz.dev.domain.gtfs.StopTestFixtures
+import korzeniowski.mateusz.dev.domain.gtfs.stop.StopTestFixtures
 
 class StopResponseTestFixtures {
     static final StopResponse STOP_RESPONSE_1 = StopResponse.from(StopTestFixtures.STOP_1)

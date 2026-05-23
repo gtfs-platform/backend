@@ -1,6 +1,6 @@
 package korzeniowski.mateusz.dev.infrastructure.gtfs.repository
 
-import korzeniowski.mateusz.dev.domain.gtfs.WheelchairBoarding
+import korzeniowski.mateusz.dev.domain.gtfs.stop.WheelchairBoarding
 import korzeniowski.mateusz.dev.infrastructure.PostgresSpec
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.StopEntity
 import korzeniowski.mateusz.dev.infrastructure.gtfs.entity.StopEntityTestFixtures

@@ -1,8 +1,8 @@
 package korzeniowski.mateusz.dev.infrastructure.gtfs.repository;
 
-import korzeniowski.mateusz.dev.domain.gtfs.Stop;
-import korzeniowski.mateusz.dev.domain.gtfs.StopId;
-import korzeniowski.mateusz.dev.domain.gtfs.WheelchairBoarding;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.Stop;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.StopId;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.WheelchairBoarding;
 import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;

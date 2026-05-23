@@ -3,8 +3,8 @@ package korzeniowski.mateusz.dev.service.gtfs.stop;
 import com.github.benmanes.caffeine.cache.Cache;
 import korzeniowski.mateusz.dev.common.PageResponse;
 import korzeniowski.mateusz.dev.common.SortSpec;
-import korzeniowski.mateusz.dev.domain.gtfs.Stop;
-import korzeniowski.mateusz.dev.domain.gtfs.StopId;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.Stop;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.StopId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

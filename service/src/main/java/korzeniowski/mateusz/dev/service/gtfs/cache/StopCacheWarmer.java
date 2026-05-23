@@ -1,8 +1,8 @@
 package korzeniowski.mateusz.dev.service.gtfs.cache;
 
 import com.github.benmanes.caffeine.cache.Cache;
-import korzeniowski.mateusz.dev.domain.gtfs.Stop;
-import korzeniowski.mateusz.dev.domain.gtfs.StopId;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.Stop;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.StopId;
 import korzeniowski.mateusz.dev.infrastructure.gtfs.repository.StopRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationArguments;

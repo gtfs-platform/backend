@@ -2,7 +2,7 @@ package korzeniowski.mateusz.dev.service.gtfs.stop
 
 import korzeniowski.mateusz.dev.common.SortDirection
 import korzeniowski.mateusz.dev.common.SortSpec
-import korzeniowski.mateusz.dev.domain.gtfs.StopTestFixtures
+import korzeniowski.mateusz.dev.domain.gtfs.stop.StopTestFixtures
 import spock.lang.Shared
 import spock.lang.Specification
 import spock.lang.Subject

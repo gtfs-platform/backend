@@ -1,7 +1,6 @@
 package korzeniowski.mateusz.dev.service.gtfs.stop;
 
-import korzeniowski.mateusz.dev.domain.gtfs.Stop;
-import korzeniowski.mateusz.dev.domain.gtfs.WheelchairBoarding;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.Stop;
 
 public record StopResponse(
         String id,

@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.domain.gtfs;
+package korzeniowski.mateusz.dev.domain.gtfs.stop;
 
 public enum WheelchairBoarding {
     NO_INFO,
