@@ -2,30 +2,30 @@ package korzeniowski.mateusz.dev.domain.gtfs
 
 class StopTestFixtures {
     static final Stop STOP_1 = new Stop(
-            new StopId("stop_001"),
-            "A01",
-            "Plac Wolności",
-            51.7592,
-            19.4560,
-            WheelchairBoarding.ACCESSIBLE
+            new StopId("S1"),
+            "0001",
+            "Manufaktura",
+            51.7769d,
+            19.4547d,
+            WheelchairBoarding.NO_INFO
     )
 
     static final Stop STOP_2 = new Stop(
-            new StopId("stop_002"),
-            "B02",
-            "Kościuszki",
-            51.7600,
-            19.4570,
+            new StopId("S2"),
+            "0002",
+            "Piotrkowska Centrum",
+            51.7592d,
+            19.4560d,
             WheelchairBoarding.NO_INFO
     )
 
     static final Stop STOP_3 = new Stop(
-            new StopId("stop_003"),
-            null,
-            "Piotrkowska Centrum",
-            51.7680,
-            19.4560,
-            WheelchairBoarding.NOT_ACCESSIBLE
+            new StopId("S3"),
+            "0003",
+            "Łódź Fabryczna",
+            51.7687d,
+            19.4710d,
+            WheelchairBoarding.ACCESSIBLE
     )
 
 }
