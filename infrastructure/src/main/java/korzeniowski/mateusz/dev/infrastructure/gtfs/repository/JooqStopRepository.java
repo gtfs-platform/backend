@@ -8,7 +8,6 @@ import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 import static korzeniowski.mateusz.dev.infrastructure.gtfs.jooq.tables.Stops.STOPS;
 
@@ -29,10 +28,7 @@ public class JooqStopRepository implements StopRepository {
                         record.get(STOPS.STOP_NAME),
                         record.get(STOPS.STOP_LAT),
                         record.get(STOPS.STOP_LON),
-                        WheelchairBoarding.fromGtfs(
-                                Optional.ofNullable(record.get(STOPS.WHEELCHAIR_BOARDING))
-                                        .map(Short::intValue)
-                                        .orElse(0))
+                        WheelchairBoarding.fromGtfs(record.get(STOPS.WHEELCHAIR_BOARDING))
                 ));
     }
 
