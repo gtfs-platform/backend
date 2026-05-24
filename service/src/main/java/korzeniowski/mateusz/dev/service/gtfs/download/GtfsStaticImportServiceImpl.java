@@ -26,7 +26,7 @@ public class GtfsStaticImportServiceImpl implements GtfsStaticImportService {
 
     @Override
     @Transactional
-    public void importStaticFeed() {
+    public boolean importStaticFeed() {
         var path = properties.feeds().staticPath();
         var stopWatch = new StopWatch("GTFS static import");
 
@@ -41,7 +41,7 @@ public class GtfsStaticImportServiceImpl implements GtfsStaticImportService {
 
         if (fileData.isEmpty()) {
             log.info("GTFS feed unchanged (ETag/Last-Modified match), skipping import");
-            return;
+            return false;
         }
 
         var downloaded = fileData.get();
@@ -56,6 +56,8 @@ public class GtfsStaticImportServiceImpl implements GtfsStaticImportService {
         stopWatch.stop();
 
         log.debug(stopWatch.prettyPrint(TimeUnit.SECONDS));
+
+        return true;
     }
 
 }
