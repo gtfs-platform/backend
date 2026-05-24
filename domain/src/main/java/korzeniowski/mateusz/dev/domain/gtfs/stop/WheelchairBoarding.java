@@ -5,15 +5,15 @@ public enum WheelchairBoarding {
     ACCESSIBLE,
     NOT_ACCESSIBLE;
 
-    public static WheelchairBoarding fromGtfs(Short code) {
+    public static WheelchairBoarding fromCode(Short code) {
         if (code == null) {
-            throw new IllegalArgumentException("Wheelchair boarding is required");
+            throw new InvalidWheelchairBoardingException((short) -1);
         }
         return switch (code.intValue()) {
             case 0 -> NO_INFO;
             case 1 -> ACCESSIBLE;
             case 2 -> NOT_ACCESSIBLE;
-            default -> throw new IllegalArgumentException("Unknown wheelchair boarding: " + code);
+            default -> throw new InvalidWheelchairBoardingException(code);
         };
     }
 

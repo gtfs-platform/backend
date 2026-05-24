@@ -33,7 +33,7 @@ public class JooqStopRepository implements StopRepository {
                         record.get(STOPS.STOP_NAME),
                         record.get(STOPS.STOP_LAT),
                         record.get(STOPS.STOP_LON),
-                        WheelchairBoarding.fromGtfs(record.get(STOPS.WHEELCHAIR_BOARDING))
+                        WheelchairBoarding.fromCode(record.get(STOPS.WHEELCHAIR_BOARDING))
                 ));
     }
 
