@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.common;
+package korzeniowski.mateusz.dev.common.sort;
 
 import java.util.Comparator;
 import java.util.Objects;

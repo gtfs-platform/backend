@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.common;
+package korzeniowski.mateusz.dev.common.page;
 
 public record PageRequest(
         Integer page,

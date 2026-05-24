@@ -1,7 +1,7 @@
 package korzeniowski.mateusz.dev.app.gtfs.stop;
 
-import korzeniowski.mateusz.dev.common.PageRequest;
-import korzeniowski.mateusz.dev.common.PageResponse;
+import korzeniowski.mateusz.dev.common.page.PageRequest;
+import korzeniowski.mateusz.dev.common.page.PageResponse;
 import korzeniowski.mateusz.dev.service.gtfs.stop.StopApplicationService;
 import korzeniowski.mateusz.dev.service.gtfs.stop.StopDetailsResponse;
 import korzeniowski.mateusz.dev.service.gtfs.stop.StopResponse;

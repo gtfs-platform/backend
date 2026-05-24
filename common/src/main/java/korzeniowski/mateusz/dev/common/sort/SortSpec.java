@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.common;
+package korzeniowski.mateusz.dev.common.sort;
 
 public record SortSpec<F>(
         F sortBy,

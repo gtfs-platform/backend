@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.common;
+package korzeniowski.mateusz.dev.common.page;
 
 import java.util.List;
 import java.util.function.Function;

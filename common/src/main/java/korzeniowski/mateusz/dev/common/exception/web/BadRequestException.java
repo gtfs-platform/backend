@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.common.exception;
+package korzeniowski.mateusz.dev.common.exception.web;
 
 import org.springframework.http.HttpStatus;
 
