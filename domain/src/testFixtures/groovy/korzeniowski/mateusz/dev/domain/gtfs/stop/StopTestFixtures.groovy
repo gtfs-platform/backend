@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.domain.gtfs
+package korzeniowski.mateusz.dev.domain.gtfs.stop
 
 class StopTestFixtures {
     static final Stop STOP_1 = new Stop(

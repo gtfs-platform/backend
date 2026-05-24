@@ -1,1 +1,4 @@
-// Shared DTOs, exceptions, and utilities — no internal module dependencies.
+dependencies {
+    api(platform(libs.spring.boot.bom))
+    api(libs.spring.web)
+}

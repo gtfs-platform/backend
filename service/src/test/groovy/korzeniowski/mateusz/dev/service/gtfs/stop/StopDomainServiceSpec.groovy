@@ -2,7 +2,7 @@ package korzeniowski.mateusz.dev.service.gtfs.stop
 
 import korzeniowski.mateusz.dev.common.SortDirection
 import korzeniowski.mateusz.dev.common.SortSpec
-import korzeniowski.mateusz.dev.domain.gtfs.StopTestFixtures
+import korzeniowski.mateusz.dev.domain.gtfs.stop.StopTestFixtures
 import spock.lang.Shared
 import spock.lang.Specification
 import spock.lang.Subject
@@ -92,7 +92,7 @@ class StopDomainServiceSpec extends Specification {
         def sort = new SortSpec<>(null, SortDirection.ASC)
 
         when:
-        def result = underTest.find(stops, StopFilterTestFixtures.EMPTY, sort, 0, 20)
+        def result = underTest.find(stops, StopFilterTestFixtures.EMPTY, sort as SortSpec<StopSortField>, 0, 20)
 
         then:
         result.content()*.name() == ["Łódź Fabryczna", "Manufaktura", "Piotrkowska Centrum"]

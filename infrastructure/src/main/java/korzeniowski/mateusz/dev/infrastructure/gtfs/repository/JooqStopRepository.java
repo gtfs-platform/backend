@@ -1,16 +1,20 @@
 package korzeniowski.mateusz.dev.infrastructure.gtfs.repository;
 
-import korzeniowski.mateusz.dev.domain.gtfs.Stop;
-import korzeniowski.mateusz.dev.domain.gtfs.StopId;
-import korzeniowski.mateusz.dev.domain.gtfs.WheelchairBoarding;
+import korzeniowski.mateusz.dev.domain.gtfs.route.RouteId;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.Stop;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.StopId;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.WheelchairBoarding;
 import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import static korzeniowski.mateusz.dev.infrastructure.gtfs.jooq.tables.Stops.STOPS;
+import static korzeniowski.mateusz.dev.infrastructure.gtfs.jooq.tables.Trips.TRIPS;
+import static korzeniowski.mateusz.dev.infrastructure.gtfs.jooq.tables.StopTimes.STOP_TIMES;
 
 @Repository
 @RequiredArgsConstructor
@@ -29,10 +33,21 @@ public class JooqStopRepository implements StopRepository {
                         record.get(STOPS.STOP_NAME),
                         record.get(STOPS.STOP_LAT),
                         record.get(STOPS.STOP_LON),
-                        WheelchairBoarding.fromGtfs(
-                                Optional.ofNullable(record.get(STOPS.WHEELCHAIR_BOARDING))
-                                        .map(Short::intValue)
-                                        .orElse(0))
+                        WheelchairBoarding.fromCode(record.get(STOPS.WHEELCHAIR_BOARDING))
+                ));
+    }
+
+    @Override
+    public Map<StopId, List<RouteId>> findRouteIdsByStop() {
+        return dsl
+                .selectDistinct(STOP_TIMES.STOP_ID, TRIPS.ROUTE_ID)
+                .from(STOP_TIMES)
+                .join(TRIPS).using(STOP_TIMES.TRIP_ID)
+                .fetchGroups(STOP_TIMES.STOP_ID, TRIPS.ROUTE_ID)
+                .entrySet().stream()
+                .collect(Collectors.toMap(
+                        entry -> new StopId(entry.getKey()),
+                        entry -> entry.getValue().stream().map(RouteId::new).toList()
                 ));
     }
 

@@ -7,6 +7,12 @@ spring:
   threads:
     virtual:
       enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+  messages:
+    basename: messages, service/messages, domain/messages
+    encoding: UTF-8
 
 logging:
   level:

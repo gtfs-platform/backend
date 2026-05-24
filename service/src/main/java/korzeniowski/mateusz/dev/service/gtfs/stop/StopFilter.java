@@ -1,18 +1,18 @@
 package korzeniowski.mateusz.dev.service.gtfs.stop;
 
-import korzeniowski.mateusz.dev.domain.gtfs.Stop;
+import korzeniowski.mateusz.dev.domain.gtfs.stop.Stop;
 
 import java.util.function.Predicate;
 
 public record StopFilter(
-        String nameQuery
+        String name
 ) {
     public boolean isEmpty() {
-        return nameQuery == null;
+        return name == null;
     }
 
     public Predicate<Stop> toPredicate() {
-        return stop -> stop.name() != null && stop.name().toLowerCase().contains(nameQuery.toLowerCase());
+        return stop -> stop.name() != null && stop.name().toLowerCase().contains(name.toLowerCase());
     }
 
 }
