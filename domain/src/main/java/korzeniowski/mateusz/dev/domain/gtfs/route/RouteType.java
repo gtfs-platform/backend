@@ -6,12 +6,12 @@ public enum RouteType {
 
     public static RouteType fromGtfs(Short code) {
         if (code == null) {
-            throw new IllegalArgumentException("Route type is required");
+            throw new InvalidRouteTypeException((short) -1);
         }
         return switch (code.intValue()) {
             case 0 -> TRAM;
             case 3 -> BUS;
-            default -> throw new IllegalArgumentException("Unknown route type: " + code);
+            default -> throw new InvalidRouteTypeException(code);
         };
     }
 

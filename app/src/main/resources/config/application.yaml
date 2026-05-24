@@ -11,7 +11,7 @@ spring:
     problemdetails:
       enabled: true
   messages:
-    basename: messages, service/messages
+    basename: messages, service/messages, domain/messages
     encoding: UTF-8
 
 logging:

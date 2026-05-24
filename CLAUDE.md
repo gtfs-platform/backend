@@ -36,7 +36,7 @@ root
 
 **Dependency rules** (strictly enforced via Gradle):
 
-- `domain` → nothing internal
+- `domain` → `common`
 - `common` → nothing internal
 - `infrastructure` → `domain`, `common`
 - `external-service` → `domain`, `common`
@@ -189,6 +189,7 @@ Each module has three source sets:
 - NEVER search for files or read files speculatively — if a file is needed and not in context, ask the user to add it
 - NEVER read a whole file when only a section is needed — ask the user to provide the relevant part
 - Do not re-read a file just edited — the tool tracks state
+- When the user asks a question (naming, approach, design), answer in text only — do not modify any files as a side effect of answering. Only touch files when explicitly asked to implement, create, update, or fix something.
 
 ---
 
