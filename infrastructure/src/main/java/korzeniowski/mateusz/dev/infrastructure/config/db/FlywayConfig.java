@@ -1,4 +1,4 @@
-package korzeniowski.mateusz.dev.infrastructure.config;
+package korzeniowski.mateusz.dev.infrastructure.config.db;
 
 import lombok.RequiredArgsConstructor;
 import org.flywaydb.core.Flyway;

@@ -2,7 +2,7 @@ package korzeniowski.mateusz.dev.service.gtfs.departure;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import korzeniowski.mateusz.dev.domain.gtfs.departure.Departure;
-import korzeniowski.mateusz.dev.domain.gtfs.departure.DepartureCacheKey;
+import korzeniowski.mateusz.dev.infrastructure.config.cache.DepartureCacheKey;
 import korzeniowski.mateusz.dev.domain.gtfs.route.Route;
 import korzeniowski.mateusz.dev.domain.gtfs.route.RouteId;
 import korzeniowski.mateusz.dev.domain.gtfs.stop.StopId;

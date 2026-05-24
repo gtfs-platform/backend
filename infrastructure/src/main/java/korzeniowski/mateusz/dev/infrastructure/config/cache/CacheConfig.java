@@ -1,9 +1,8 @@
-package korzeniowski.mateusz.dev.infrastructure.config;
+package korzeniowski.mateusz.dev.infrastructure.config.cache;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import korzeniowski.mateusz.dev.domain.gtfs.departure.Departure;
-import korzeniowski.mateusz.dev.domain.gtfs.departure.DepartureCacheKey;
 import korzeniowski.mateusz.dev.domain.gtfs.route.Route;
 import korzeniowski.mateusz.dev.domain.gtfs.route.RouteId;
 import korzeniowski.mateusz.dev.domain.gtfs.stop.Stop;
@@ -18,6 +17,8 @@ import java.util.concurrent.TimeUnit;
 
 @Configuration
 public class CacheConfig {
+    private static final long ACTIVE_SERVICES_CACHE_EXPIRY_IN_SECONDS = 60 * 60 * 6;
+    private static final long DEPARTURES_CACHE_EXPIRY_IN_SECONDS = 60 * 5;
 
     @Bean
     public Cache<StopId, Stop> stopCache() {
@@ -37,14 +38,14 @@ public class CacheConfig {
     @Bean
     public Cache<LocalDate, Set<String>> activeServicesCache() {
         return Caffeine.newBuilder()
-                .expireAfterWrite(6, TimeUnit.HOURS)
+                .expireAfterWrite(ACTIVE_SERVICES_CACHE_EXPIRY_IN_SECONDS, TimeUnit.SECONDS)
                 .build();
     }
 
     @Bean
     public Cache<DepartureCacheKey, List<Departure>> departuresCache() {
         return Caffeine.newBuilder()
-                .expireAfterWrite(60, TimeUnit.SECONDS)
+                .expireAfterWrite(DEPARTURES_CACHE_EXPIRY_IN_SECONDS, TimeUnit.SECONDS)
                 .build();
     }
 
