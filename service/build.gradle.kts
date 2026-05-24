@@ -8,6 +8,7 @@ dependencies {
     implementation(libs.caffeine)
     implementation(libs.commons.csv)
     implementation(libs.spring.tx)
+    compileOnly(libs.swagger.annotations)
 
     testFixturesImplementation(testFixtures(project(":domain")))
     testImplementation(testFixtures(project(":domain")))

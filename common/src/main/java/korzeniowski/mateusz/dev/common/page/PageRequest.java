@@ -1,7 +1,12 @@
 package korzeniowski.mateusz.dev.common.page;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 public record PageRequest(
+        @Schema(defaultValue = "0")
         Integer page,
+
+        @Schema(defaultValue = "20")
         Integer size
 ) {
     public static final int DEFAULT_PAGE = 0;

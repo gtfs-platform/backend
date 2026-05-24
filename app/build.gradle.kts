@@ -26,6 +26,7 @@ dependencies {
 
     implementation(libs.spring.boot.web)
     implementation(libs.spring.boot.validation)
+    implementation(libs.springdoc.openapi)
 
     runtimeOnly(libs.postgresql.jdbc)
     runtimeOnly(libs.flyway.core)

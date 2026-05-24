@@ -70,6 +70,12 @@ dependencyResolutionManagement {
             library("spring-boot-testcontainers", "org.springframework.boot", "spring-boot-testcontainers").withoutVersion()
             library("junit-platform-launcher", "org.junit.platform", "junit-platform-launcher").withoutVersion()
 
+            // OpenAPI
+            version("springdoc", "2.8.4")
+            library("springdoc-openapi", "org.springdoc", "springdoc-openapi-starter-webmvc-ui").versionRef("springdoc")
+            version("swagger-annotations", "2.2.25")
+            library("swagger-annotations", "io.swagger.core.v3", "swagger-annotations").versionRef("swagger-annotations")
+
             // BOM
             library("spring-boot-bom", "org.springframework.boot", "spring-boot-dependencies").versionRef("spring-boot")
         }
