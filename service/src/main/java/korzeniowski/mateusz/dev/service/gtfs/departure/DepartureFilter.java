@@ -8,8 +8,7 @@ import java.util.function.Predicate;
 public record DepartureFilter(
         LocalDate date,
         String shortName,
-        Integer routeType,
-        Integer limit
+        Integer routeType
 ) {
 
     public boolean isEmpty() {

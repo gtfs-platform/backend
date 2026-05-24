@@ -7,6 +7,8 @@ spring:
   threads:
     virtual:
       enabled: true
+  jackson:
+    time-zone: Europe/Warsaw
   mvc:
     problemdetails:
       enabled: true
