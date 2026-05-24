@@ -19,7 +19,7 @@ public record RouteFilter(
             predicate = predicate.and(route -> route.shortName().toLowerCase().contains(shortName.toLowerCase()));
         }
         if (type != null) {
-            predicate = predicate.and(route -> route.type() == RouteType.fromGtfs(type.shortValue()));
+            predicate = predicate.and(route -> route.type() == RouteType.fromCode(type.shortValue()));
         }
         return predicate;
     }

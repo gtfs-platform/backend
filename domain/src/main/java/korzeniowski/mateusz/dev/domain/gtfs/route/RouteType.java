@@ -4,7 +4,7 @@ public enum RouteType {
     TRAM,
     BUS;
 
-    public static RouteType fromGtfs(Short code) {
+    public static RouteType fromCode(Short code) {
         if (code == null) {
             throw new InvalidRouteTypeException((short) -1);
         }

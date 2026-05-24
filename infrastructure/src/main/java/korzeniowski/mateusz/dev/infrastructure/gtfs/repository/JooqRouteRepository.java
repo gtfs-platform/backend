@@ -24,7 +24,7 @@ public class JooqRouteRepository implements RouteRepository {
                 .fetch(record -> new Route(
                         new RouteId(record.get(ROUTES.ROUTE_ID)),
                         record.get(ROUTES.ROUTE_SHORT_NAME),
-                        RouteType.fromGtfs(record.get(ROUTES.ROUTE_TYPE))
+                        RouteType.fromCode(record.get(ROUTES.ROUTE_TYPE))
                 ));
     }
 }
