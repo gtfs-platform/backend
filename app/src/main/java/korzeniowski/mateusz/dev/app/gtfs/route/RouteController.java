@@ -1,5 +1,6 @@
 package korzeniowski.mateusz.dev.app.gtfs.route;
 
+import io.swagger.v3.oas.annotations.Operation;
 import korzeniowski.mateusz.dev.service.gtfs.route.RouteApplicationService;
 import korzeniowski.mateusz.dev.service.gtfs.route.RouteResponse;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,10 @@ import java.util.List;
 public class RouteController {
     private final RouteApplicationService routeApplicationService;
 
+    @Operation(
+            summary = "Find all routes",
+            description = "Find all routes matching given filter"
+    )
     @GetMapping
     public List<RouteResponse> findAll(
             @ParameterObject RouteFilterPayload payload

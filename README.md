@@ -98,6 +98,8 @@ Subsequent startups only re-import if the feed has changed (ETag / Last-Modified
 Swagger UI is available at [`/swagger-ui.html`](http://localhost:8080/swagger-ui.html) when the application is running.
 The OpenAPI spec is served at `/v3/api-docs`.
 
+![docs/images/swagger.png](docs/images/swagger.png)
+
 ---
 
 ## REST Endpoints

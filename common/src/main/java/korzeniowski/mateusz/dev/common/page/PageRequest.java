@@ -6,7 +6,7 @@ public record PageRequest(
         @Schema(defaultValue = "0")
         Integer page,
 
-        @Schema(defaultValue = "20")
+        @Schema(defaultValue = "20", maximum = "100")
         Integer size
 ) {
     public static final int DEFAULT_PAGE = 0;

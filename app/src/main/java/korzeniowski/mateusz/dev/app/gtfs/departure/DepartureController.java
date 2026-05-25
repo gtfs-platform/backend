@@ -1,5 +1,6 @@
 package korzeniowski.mateusz.dev.app.gtfs.departure;
 
+import io.swagger.v3.oas.annotations.Operation;
 import korzeniowski.mateusz.dev.service.gtfs.departure.DepartureApplicationService;
 import korzeniowski.mateusz.dev.service.gtfs.departure.DepartureResponse;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,10 @@ import java.util.List;
 public class DepartureController {
     private final DepartureApplicationService departureApplicationService;
 
+    @Operation(
+            summary = "Find all departures for stop",
+            description = "Find all departures by stop and by given filter"
+    )
     @GetMapping
     public List<DepartureResponse> findByStop(
             @PathVariable String stopId,

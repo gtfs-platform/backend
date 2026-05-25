@@ -1,5 +1,6 @@
 package korzeniowski.mateusz.dev.app.gtfs.stop;
 
+import io.swagger.v3.oas.annotations.Operation;
 import korzeniowski.mateusz.dev.common.page.PageRequest;
 import korzeniowski.mateusz.dev.common.page.PageResponse;
 import korzeniowski.mateusz.dev.service.gtfs.stop.StopApplicationService;
@@ -18,6 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
 public class StopController {
     private final StopApplicationService stopApplicationService;
 
+    @Operation(
+            summary = "Find all stops",
+            description = "Find paged list of stops by given filter"
+    )
     @GetMapping
     public PageResponse<StopResponse> findAll(
             @ParameterObject StopFilterPayload filter,
@@ -27,6 +32,10 @@ public class StopController {
         return stopApplicationService.findAll(filter.toFilter(), sort.toSortSpec(), pageRequest.page(), pageRequest.size());
     }
 
+    @Operation(
+            summary = "Find stop by id",
+            description = "Find stop and its routes, by given id"
+    )
     @GetMapping("/{id}")
     public StopDetailsResponse findById(@PathVariable String id) {
         return stopApplicationService.findById(id);
