@@ -1,6 +1,6 @@
 package korzeniowski.mateusz.dev.service.gtfs.route;
 
-import korzeniowski.mateusz.dev.common.NaturalSort;
+import korzeniowski.mateusz.dev.common.sort.NaturalSort;
 import korzeniowski.mateusz.dev.domain.gtfs.route.Route;
 import org.springframework.stereotype.Service;
 

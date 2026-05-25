@@ -7,9 +7,15 @@ spring:
   threads:
     virtual:
       enabled: true
+  jackson:
+    time-zone: Europe/Warsaw
   mvc:
     problemdetails:
       enabled: true
+    format:
+      date: iso
+      date-time: iso
+
   messages:
     basename: messages, service/messages, domain/messages
     encoding: UTF-8

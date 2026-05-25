@@ -8,11 +8,11 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class CacheWarmer implements ApplicationRunner {
-    private final CacheWarmingService cacheWarmingService;
+    private final GtfsCacheService gtfsCacheService;
 
     @Override
     public void run(ApplicationArguments args) {
-        cacheWarmingService.warm();
+        gtfsCacheService.warm();
     }
 
 }

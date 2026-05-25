@@ -1,7 +1,7 @@
 package korzeniowski.mateusz.dev.app.gtfs.stop;
 
-import korzeniowski.mateusz.dev.common.SortDirection;
-import korzeniowski.mateusz.dev.common.SortSpec;
+import korzeniowski.mateusz.dev.common.sort.SortDirection;
+import korzeniowski.mateusz.dev.common.sort.SortSpec;
 import korzeniowski.mateusz.dev.service.gtfs.stop.StopSortField;
 
 public record StopSortSpec(
