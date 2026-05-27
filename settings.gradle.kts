@@ -26,6 +26,8 @@ dependencyResolutionManagement {
             version("spock", "2.4-groovy-5.0")
             version("testcontainers", testcontainersVersion)
             version("postgresql", postgresqlVersion)
+            version("protobuf", "4.34.1")
+            version("protobuf-plugin", "0.10.0")
 
             plugin("spring-boot", "org.springframework.boot").versionRef("spring-boot")
             plugin("jooq-codegen", "nu.studer.jooq").versionRef("jooq-plugin")
@@ -55,6 +57,11 @@ dependencyResolutionManagement {
 
             // CSV parsing
             library("commons-csv", "org.apache.commons", "commons-csv").versionRef("commons-csv")
+
+            library("protobuf-java", "com.google.protobuf", "protobuf-java").versionRef("protobuf")
+            library("protobuf-utils", "com.google.protobuf", "protobuf-java-util").versionRef("protobuf")
+            library("protobuf-protoc", "com.google.protobuf", "protoc").versionRef("protobuf")
+            plugin("protobuf", "com.google.protobuf").versionRef("protobuf-plugin")
 
             // Web — version managed by BOM
             library("spring-web", "org.springframework", "spring-web").withoutVersion()
