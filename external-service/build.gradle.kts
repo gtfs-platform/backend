@@ -14,6 +14,7 @@ dependencies {
 
     implementation(libs.spring.boot.web)
     implementation(libs.protobuf.java)
+    implementation(libs.protobuf.utils)
 
     annotationProcessor(libs.spring.boot.configuration.processor)
 }

@@ -7,6 +7,8 @@ import korzeniowski.mateusz.dev.domain.gtfs.route.Route;
 import korzeniowski.mateusz.dev.domain.gtfs.route.RouteId;
 import korzeniowski.mateusz.dev.domain.gtfs.stop.Stop;
 import korzeniowski.mateusz.dev.domain.gtfs.stop.StopId;
+import korzeniowski.mateusz.dev.domain.gtfs.trip.TripDelay;
+import korzeniowski.mateusz.dev.domain.gtfs.trip.TripId;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -19,6 +21,7 @@ import java.util.concurrent.TimeUnit;
 public class CacheConfig {
     private static final long ACTIVE_SERVICES_CACHE_EXPIRY_IN_SECONDS = 60 * 60 * 6;
     private static final long DEPARTURES_CACHE_EXPIRY_IN_SECONDS = 60 * 5;
+    private static final long TRIP_DELAYS_CACHE_EXPIRY_IN_SECONDS = 30;
 
     @Bean
     public Cache<StopId, Stop> stopCache() {
@@ -46,6 +49,13 @@ public class CacheConfig {
     public Cache<DepartureCacheKey, List<Departure>> departuresCache() {
         return Caffeine.newBuilder()
                 .expireAfterWrite(DEPARTURES_CACHE_EXPIRY_IN_SECONDS, TimeUnit.SECONDS)
+                .build();
+    }
+
+    @Bean
+    public Cache<TripId, List<TripDelay>> tripDelaysCache() {
+        return Caffeine.newBuilder()
+                .expireAfterWrite(TRIP_DELAYS_CACHE_EXPIRY_IN_SECONDS, TimeUnit.SECONDS)
                 .build();
     }
 

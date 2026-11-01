@@ -7,6 +7,7 @@ dependencies {
     implementation(libs.spring.boot.starter)
     implementation(libs.caffeine)
     implementation(libs.commons.csv)
+    implementation(libs.protobuf.java)
     implementation(libs.spring.tx)
     compileOnly(libs.swagger.annotations)
 
