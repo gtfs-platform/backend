@@ -4,7 +4,6 @@ import com.github.benmanes.caffeine.cache.Cache;
 import korzeniowski.mateusz.dev.app.departure.domain.CalendarException;
 import korzeniowski.mateusz.dev.app.departure.domain.ExceptionType;
 import korzeniowski.mateusz.dev.app.departure.domain.ServiceCalendar;
-import korzeniowski.mateusz.dev.app.departure.CalendarRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

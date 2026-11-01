@@ -1,20 +1,18 @@
 package korzeniowski.mateusz.dev.app.gtfsimport
 
-import korzeniowski.mateusz.dev.app.gtfsimport.GtfsStaticImportServiceImpl
+import korzeniowski.mateusz.dev.app.feed.FileDownloader
+import korzeniowski.mateusz.dev.app.feed.RestClientProperties
+import korzeniowski.mateusz.dev.app.gtfsimport.loader.GtfsBulkLoader
+import korzeniowski.mateusz.dev.app.gtfsimport.parser.GtfsStaticParser
+import korzeniowski.mateusz.dev.app.gtfsimport.state.GtfsImportStateRepository
+import spock.lang.Specification
+import spock.lang.Subject
 
 import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.DOWNLOADED_FILE_WITH_CACHING_HEADERS
 import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.ETAG
 import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.LAST_MODIFIED
-import static korzeniowski.mateusz.dev.app.gtfsimport.state.GtfsImportStateTestFixtures.LAST_IMPORT
 import static korzeniowski.mateusz.dev.app.gtfsimport.loader.GtfsStaticDataTestFixtures.COMPLETE_FEED
-
-import korzeniowski.mateusz.dev.app.feed.FileDownloader
-import korzeniowski.mateusz.dev.app.feed.RestClientProperties
-import korzeniowski.mateusz.dev.app.gtfsimport.loader.GtfsBulkLoader
-import korzeniowski.mateusz.dev.app.gtfsimport.state.GtfsImportStateRepository
-import korzeniowski.mateusz.dev.app.gtfsimport.parser.GtfsStaticParser
-import spock.lang.Specification
-import spock.lang.Subject
+import static korzeniowski.mateusz.dev.app.gtfsimport.state.GtfsImportStateTestFixtures.LAST_IMPORT
 
 class GtfsStaticImportServiceImplSpec extends Specification {
 

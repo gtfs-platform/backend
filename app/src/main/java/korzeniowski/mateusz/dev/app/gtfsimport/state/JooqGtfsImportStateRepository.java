@@ -1,6 +1,5 @@
 package korzeniowski.mateusz.dev.app.gtfsimport.state;
 
-import korzeniowski.mateusz.dev.app.gtfsimport.state.GtfsImportState;
 import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;

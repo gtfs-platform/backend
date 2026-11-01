@@ -1,11 +1,10 @@
 package korzeniowski.mateusz.dev.app.realtime;
 
 import com.github.benmanes.caffeine.cache.Cache;
-import korzeniowski.mateusz.dev.app.realtime.domain.TripDelay;
-import korzeniowski.mateusz.dev.app.realtime.domain.TripId;
 import korzeniowski.mateusz.dev.app.feed.FileDownloader;
 import korzeniowski.mateusz.dev.app.feed.RestClientProperties;
-import korzeniowski.mateusz.dev.app.realtime.GtfsRtParser;
+import korzeniowski.mateusz.dev.app.realtime.domain.TripDelay;
+import korzeniowski.mateusz.dev.app.realtime.domain.TripId;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

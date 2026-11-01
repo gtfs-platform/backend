@@ -1,10 +1,10 @@
 package korzeniowski.mateusz.dev.app.stop.persistence
 
-import korzeniowski.mateusz.dev.app.stop.domain.StopId
-import korzeniowski.mateusz.dev.app.stop.domain.WheelchairBoarding
 import korzeniowski.mateusz.dev.app.PostgresSpec
 import korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntity
 import korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures
+import korzeniowski.mateusz.dev.app.stop.domain.StopId
+import korzeniowski.mateusz.dev.app.stop.domain.WheelchairBoarding
 import org.jooq.types.DayToSecond
 import org.jooq.types.YearToMonth
 import org.jooq.types.YearToSecond

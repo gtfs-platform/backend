@@ -1,9 +1,9 @@
 package korzeniowski.mateusz.dev.app.realtime;
 
 import com.google.transit.realtime.GtfsRealtime;
-import korzeniowski.mateusz.dev.app.stop.domain.StopId;
 import korzeniowski.mateusz.dev.app.realtime.domain.TripDelay;
 import korzeniowski.mateusz.dev.app.realtime.domain.TripId;
+import korzeniowski.mateusz.dev.app.stop.domain.StopId;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;

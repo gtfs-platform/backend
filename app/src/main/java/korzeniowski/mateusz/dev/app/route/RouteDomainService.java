@@ -1,7 +1,7 @@
 package korzeniowski.mateusz.dev.app.route;
 
-import korzeniowski.mateusz.dev.app.shared.sort.NaturalSort;
 import korzeniowski.mateusz.dev.app.route.domain.Route;
+import korzeniowski.mateusz.dev.app.shared.sort.NaturalSort;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;

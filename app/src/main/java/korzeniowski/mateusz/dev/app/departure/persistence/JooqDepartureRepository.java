@@ -2,9 +2,9 @@ package korzeniowski.mateusz.dev.app.departure.persistence;
 
 import korzeniowski.mateusz.dev.app.departure.DepartureRepository;
 import korzeniowski.mateusz.dev.app.departure.domain.Departure;
+import korzeniowski.mateusz.dev.app.departure.domain.GtfsTime;
 import korzeniowski.mateusz.dev.app.route.domain.RouteId;
 import korzeniowski.mateusz.dev.app.stop.domain.StopId;
-import korzeniowski.mateusz.dev.app.departure.domain.GtfsTime;
 import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
 import org.jooq.types.DayToSecond;

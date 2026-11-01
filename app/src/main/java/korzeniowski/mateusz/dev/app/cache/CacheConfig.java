@@ -1,15 +1,15 @@
 package korzeniowski.mateusz.dev.app.cache;
 
-import korzeniowski.mateusz.dev.app.departure.DepartureCacheKey;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
+import korzeniowski.mateusz.dev.app.departure.DepartureCacheKey;
 import korzeniowski.mateusz.dev.app.departure.domain.Departure;
+import korzeniowski.mateusz.dev.app.realtime.domain.TripDelay;
+import korzeniowski.mateusz.dev.app.realtime.domain.TripId;
 import korzeniowski.mateusz.dev.app.route.domain.Route;
 import korzeniowski.mateusz.dev.app.route.domain.RouteId;
 import korzeniowski.mateusz.dev.app.stop.domain.Stop;
 import korzeniowski.mateusz.dev.app.stop.domain.StopId;
-import korzeniowski.mateusz.dev.app.realtime.domain.TripDelay;
-import korzeniowski.mateusz.dev.app.realtime.domain.TripId;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

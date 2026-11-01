@@ -5,8 +5,6 @@ import korzeniowski.mateusz.dev.app.departure.domain.Departure;
 import korzeniowski.mateusz.dev.app.route.domain.Route;
 import korzeniowski.mateusz.dev.app.route.domain.RouteId;
 import korzeniowski.mateusz.dev.app.stop.domain.StopId;
-import korzeniowski.mateusz.dev.app.departure.DepartureCacheKey;
-import korzeniowski.mateusz.dev.app.departure.DepartureRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

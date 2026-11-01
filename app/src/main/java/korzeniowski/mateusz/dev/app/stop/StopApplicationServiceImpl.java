@@ -1,12 +1,11 @@
 package korzeniowski.mateusz.dev.app.stop;
 
 import com.github.benmanes.caffeine.cache.Cache;
+import korzeniowski.mateusz.dev.app.route.domain.RouteId;
 import korzeniowski.mateusz.dev.app.shared.page.PageResponse;
 import korzeniowski.mateusz.dev.app.shared.sort.SortSpec;
-import korzeniowski.mateusz.dev.app.route.domain.RouteId;
 import korzeniowski.mateusz.dev.app.stop.domain.Stop;
 import korzeniowski.mateusz.dev.app.stop.domain.StopId;
-import korzeniowski.mateusz.dev.app.stop.StopNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

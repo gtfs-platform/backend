@@ -1,19 +1,18 @@
 package korzeniowski.mateusz.dev.app.feed
 
+import org.springframework.http.HttpHeaders
+import org.springframework.http.HttpMethod
+import org.springframework.http.ResponseEntity
+import org.springframework.web.client.RestClient
 import org.springframework.web.util.UriBuilder
+import spock.lang.Specification
+import spock.lang.Subject
 
 import java.util.function.Function
 
 import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.BODY
 import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.ETAG
 import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.LAST_MODIFIED
-
-import org.springframework.http.HttpHeaders
-import org.springframework.http.HttpMethod
-import org.springframework.http.ResponseEntity
-import org.springframework.web.client.RestClient
-import spock.lang.Specification
-import spock.lang.Subject
 
 class RestClientFileDownloaderSpec extends Specification {
 

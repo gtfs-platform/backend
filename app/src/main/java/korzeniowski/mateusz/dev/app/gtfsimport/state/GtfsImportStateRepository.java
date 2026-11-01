@@ -1,7 +1,5 @@
 package korzeniowski.mateusz.dev.app.gtfsimport.state;
 
-import korzeniowski.mateusz.dev.app.gtfsimport.state.GtfsImportState;
-
 import java.util.Optional;
 
 public interface GtfsImportStateRepository {

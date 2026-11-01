@@ -1,7 +1,7 @@
 package korzeniowski.mateusz.dev.app.stop.persistence;
 
-import korzeniowski.mateusz.dev.app.stop.StopRepository;
 import korzeniowski.mateusz.dev.app.route.domain.RouteId;
+import korzeniowski.mateusz.dev.app.stop.StopRepository;
 import korzeniowski.mateusz.dev.app.stop.domain.Stop;
 import korzeniowski.mateusz.dev.app.stop.domain.StopId;
 import korzeniowski.mateusz.dev.app.stop.domain.WheelchairBoarding;
@@ -13,9 +13,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static korzeniowski.mateusz.dev.gtfsdb.jooq.tables.StopTimes.STOP_TIMES;
 import static korzeniowski.mateusz.dev.gtfsdb.jooq.tables.Stops.STOPS;
 import static korzeniowski.mateusz.dev.gtfsdb.jooq.tables.Trips.TRIPS;
-import static korzeniowski.mateusz.dev.gtfsdb.jooq.tables.StopTimes.STOP_TIMES;
 
 @Repository
 @RequiredArgsConstructor
