@@ -1,14 +1,14 @@
 package korzeniowski.mateusz.dev.app.gtfsimport.parser
 
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.AgencyEntityTestFixtures.AGENCY_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarDateEntityTestFixtures.CALENDAR_DATE_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarEntityTestFixtures.CALENDAR_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.FeedInfoEntityTestFixtures.FEED_INFO_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.RouteEntityTestFixtures.ROUTE_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.ShapeEntityTestFixtures.SHAPE_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures.STOP_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopTimeEntityTestFixtures.STOP_TIME_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.TripEntityTestFixtures.TRIP_1
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.AgencyEntityTestFixtures.MPK_LODZ
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarDateEntityTestFixtures.WEEKDAYS_ADDED_ON_MAY_DAY
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarEntityTestFixtures.WEEKDAYS
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.FeedInfoEntityTestFixtures.MPK_LODZ_FEED_INFO
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.RouteEntityTestFixtures.TRAM_1
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.ShapeEntityTestFixtures.TRAM_1_SHAPE_START
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures.MANUFAKTURA
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopTimeEntityTestFixtures.TRAM_1_TO_HELENOWEK_AT_MANUFAKTURA
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.TripEntityTestFixtures.TRAM_1_TO_HELENOWEK
 
 import spock.lang.Specification
 import spock.lang.Subject
@@ -75,7 +75,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.agencies() == [AGENCY_1]
+        result.agencies() == [MPK_LODZ]
     }
 
     def "should parse route entries from zip"() {
@@ -86,7 +86,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.routes() == [ROUTE_1]
+        result.routes() == [TRAM_1]
     }
 
     def "should parse trip entries from zip"() {
@@ -97,7 +97,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.trips() == [TRIP_1]
+        result.trips() == [TRAM_1_TO_HELENOWEK]
     }
 
     def "should parse stop entries from zip"() {
@@ -108,7 +108,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.stops() == [STOP_1]
+        result.stops() == [MANUFAKTURA]
     }
 
     def "should parse stop time entries from zip"() {
@@ -119,7 +119,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.stopTimes() == [STOP_TIME_1]
+        result.stopTimes() == [TRAM_1_TO_HELENOWEK_AT_MANUFAKTURA]
     }
 
     def "should parse calendar entries from zip"() {
@@ -130,7 +130,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.calendars() == [CALENDAR_1]
+        result.calendars() == [WEEKDAYS]
     }
 
     def "should parse calendar date entries from zip"() {
@@ -141,7 +141,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.calendarDates() == [CALENDAR_DATE_1]
+        result.calendarDates() == [WEEKDAYS_ADDED_ON_MAY_DAY]
     }
 
     def "should parse shape entries from zip"() {
@@ -152,7 +152,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.shapes() == [SHAPE_1]
+        result.shapes() == [TRAM_1_SHAPE_START]
     }
 
     def "should parse feed info entries from zip"() {
@@ -163,7 +163,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.feedInfos() == [FEED_INFO_1]
+        result.feedInfos() == [MPK_LODZ_FEED_INFO]
     }
 
     def "should ignore unknown zip entries"() {
@@ -177,7 +177,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.agencies() == [AGENCY_1]
+        result.agencies() == [MPK_LODZ]
     }
 
     def "should return empty lists for empty zip"() {
@@ -207,7 +207,7 @@ class CsvGtfsStaticParserSpec extends Specification {
         def result = underTest.parse(zip)
 
         then:
-        result.agencies() == [AGENCY_1]
+        result.agencies() == [MPK_LODZ]
     }
 
     private static byte[] buildZip(Map<String, byte[]> entries) {

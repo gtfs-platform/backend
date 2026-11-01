@@ -16,7 +16,7 @@ class StopDomainServiceSpec extends Specification {
     @Shared
     def sortByNameAsc = new SortSpec<>(StopSortField.NAME, SortDirection.ASC)
 
-    def stops = [StopTestFixtures.STOP_1, StopTestFixtures.STOP_2, StopTestFixtures.STOP_3]
+    def stops = [StopTestFixtures.MANUFAKTURA, StopTestFixtures.PIOTRKOWSKA_CENTRUM, StopTestFixtures.LODZ_FABRYCZNA]
 
     def "should return all stops when filter is empty"() {
         when:
@@ -33,7 +33,7 @@ class StopDomainServiceSpec extends Specification {
 
         then:
         result.total() == 1
-        result.content().first() == StopTestFixtures.STOP_1
+        result.content().first() == StopTestFixtures.MANUFAKTURA
     }
 
     def "should return empty list when filter matches nothing"() {
@@ -54,7 +54,7 @@ class StopDomainServiceSpec extends Specification {
 
         then:
         result.total() == 1
-        result.content().first() == StopTestFixtures.STOP_1
+        result.content().first() == StopTestFixtures.MANUFAKTURA
     }
 
     def "should sort by name ascending"() {

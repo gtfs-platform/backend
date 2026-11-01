@@ -1,7 +1,7 @@
 package korzeniowski.mateusz.dev.app.stop.domain
 
 class StopTestFixtures {
-    static final Stop STOP_1 = new Stop(
+    static final Stop MANUFAKTURA = new Stop(
             new StopId("S1"),
             "0001",
             "Manufaktura",
@@ -10,7 +10,7 @@ class StopTestFixtures {
             WheelchairBoarding.NO_INFO
     )
 
-    static final Stop STOP_2 = new Stop(
+    static final Stop PIOTRKOWSKA_CENTRUM = new Stop(
             new StopId("S2"),
             "0002",
             "Piotrkowska Centrum",
@@ -19,7 +19,7 @@ class StopTestFixtures {
             WheelchairBoarding.NO_INFO
     )
 
-    static final Stop STOP_3 = new Stop(
+    static final Stop LODZ_FABRYCZNA = new Stop(
             new StopId("S3"),
             "0003",
             "Łódź Fabryczna",

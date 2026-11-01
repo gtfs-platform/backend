@@ -2,11 +2,11 @@ package korzeniowski.mateusz.dev.app.gtfsimport
 
 import korzeniowski.mateusz.dev.app.gtfsimport.GtfsStaticImportServiceImpl
 
-import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.DOWNLOADED_FILE_1
+import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.DOWNLOADED_FILE_WITH_CACHING_HEADERS
 import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.ETAG
 import static korzeniowski.mateusz.dev.app.feed.DownloadedFileTestFixtures.LAST_MODIFIED
-import static korzeniowski.mateusz.dev.app.gtfsimport.state.GtfsImportStateEntityTestFixtures.IMPORT_STATE_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.loader.GtfsStaticDataTestFixtures.STATIC_DATA_1
+import static korzeniowski.mateusz.dev.app.gtfsimport.state.GtfsImportStateTestFixtures.LAST_IMPORT
+import static korzeniowski.mateusz.dev.app.gtfsimport.loader.GtfsStaticDataTestFixtures.COMPLETE_FEED
 
 import korzeniowski.mateusz.dev.app.feed.FileDownloader
 import korzeniowski.mateusz.dev.app.feed.RestClientProperties
@@ -33,8 +33,8 @@ class GtfsStaticImportServiceImplSpec extends Specification {
 
     def "should skip import when feed has not changed"() {
         given:
-        importStateRepository.findByFeedPath(FEED_PATH) >> Optional.of(IMPORT_STATE_1)
-        fileDownloader.downloadIfModified(FEED_PATH, IMPORT_STATE_1.etag(), IMPORT_STATE_1.lastModified()) >> Optional.empty()
+        importStateRepository.findByFeedPath(FEED_PATH) >> Optional.of(LAST_IMPORT)
+        fileDownloader.downloadIfModified(FEED_PATH, LAST_IMPORT.etag(), LAST_IMPORT.lastModified()) >> Optional.empty()
 
         when:
         underTest.importStaticFeed()
@@ -47,8 +47,8 @@ class GtfsStaticImportServiceImplSpec extends Specification {
 
     def "should download parse and load when feed has changed"() {
         given:
-        importStateRepository.findByFeedPath(FEED_PATH) >> Optional.of(IMPORT_STATE_1)
-        fileDownloader.downloadIfModified(FEED_PATH, IMPORT_STATE_1.etag(), IMPORT_STATE_1.lastModified()) >> Optional.of(DOWNLOADED_FILE_1)
+        importStateRepository.findByFeedPath(FEED_PATH) >> Optional.of(LAST_IMPORT)
+        fileDownloader.downloadIfModified(FEED_PATH, LAST_IMPORT.etag(), LAST_IMPORT.lastModified()) >> Optional.of(DOWNLOADED_FILE_WITH_CACHING_HEADERS)
 
         when:
         underTest.importStaticFeed()
@@ -57,22 +57,22 @@ class GtfsStaticImportServiceImplSpec extends Specification {
         1 * importStateRepository.upsert(FEED_PATH, ETAG, LAST_MODIFIED)
 
         then:
-        1 * parser.parse(DOWNLOADED_FILE_1.bytes()) >> STATIC_DATA_1
+        1 * parser.parse(DOWNLOADED_FILE_WITH_CACHING_HEADERS.bytes()) >> COMPLETE_FEED
 
         then:
-        1 * gtfsBulkLoader.replace(STATIC_DATA_1)
+        1 * gtfsBulkLoader.replace(COMPLETE_FEED)
     }
 
     def "should pass null etag and last modified when no previous import state exists"() {
         given:
         importStateRepository.findByFeedPath(FEED_PATH) >> Optional.empty()
-        parser.parse(DOWNLOADED_FILE_1.bytes()) >> STATIC_DATA_1
+        parser.parse(DOWNLOADED_FILE_WITH_CACHING_HEADERS.bytes()) >> COMPLETE_FEED
 
         when:
         underTest.importStaticFeed()
 
         then:
-        1 * fileDownloader.downloadIfModified(FEED_PATH, null, null) >> Optional.of(DOWNLOADED_FILE_1)
+        1 * fileDownloader.downloadIfModified(FEED_PATH, null, null) >> Optional.of(DOWNLOADED_FILE_WITH_CACHING_HEADERS)
     }
 
 }

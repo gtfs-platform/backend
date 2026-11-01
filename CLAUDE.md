@@ -167,9 +167,9 @@ All specs run in one test JVM, so they share one PostgreSQL container (`Postgres
 - No test logic, no assertions, no Spock lifecycle methods (`setup`, `cleanup`, etc.).
 - Provided by the `java-test-fixtures` Gradle plugin.
 - Fixture classes are named `<ClassName>TestFixtures` (plural).
-- For immutable records: expose `static final` constants named `ENTITY_1`, `ENTITY_2`, etc. (e.g. `AGENCY_1`, `STOP_TIME_2`). Records have no mutable state, so constants are safe to share across tests.
+- For immutable records: expose `static final` constants named after what the data represents, never numbered (`TRAM_1_TO_HELENOWEK_AT_MANUFAKTURA`, `WEEKDAYS_REMOVED_ON_CHRISTMAS`, `DOWNLOADED_FILE_WITHOUT_CACHING_HEADERS`, not `STOP_TIME_1`). Records have no mutable state, so constants are safe to share across tests.
+- Fixtures across classes describe one coherent sample feed (tram 1 Helenówek – Chocianowice, bus 50, stops Manufaktura / Piotrkowska Centrum / Łódź Fabryczna) and reference each other's ids, so they can be loaded together.
 - For mutable objects: use factory methods with `tap` to return fresh instances per call.
-- Descriptive suffix constants are allowed for special scenarios: `DOWNLOADED_FILE_WITHOUT_CACHING_HEADERS`.
 
 ### Shared PostgreSQL Container
 
@@ -203,12 +203,9 @@ All specs run in one test JVM, so they share one PostgreSQL container (`Postgres
 
 ## Agent Constraints
 
-- NEVER execute git commands (commit, push, pull, etc.)
-- NEVER run builds, tests, or CLI commands (gradle, java, etc.)
-- NEVER run linters or formatters
-- NEVER search for files or read files speculatively — if a file is needed and not in context, ask the user to add it
-- NEVER read a whole file when only a section is needed — ask the user to provide the relevant part
-- Do not re-read a file just edited — the tool tracks state
+- Read and search the code freely; run builds, tests and other CLI commands to verify work.
+- Read-only git commands (`status`, `diff`, `log`) are fine. Commit, push, or otherwise change git state only when the user asks.
+- Never commit `.claude/` (local worktrees, session data).
 - When the user asks a question (naming, approach, design), answer in text only — do not modify any files as a side effect of answering. Only touch files when explicitly asked to implement, create, update, or fix something.
 
 ---

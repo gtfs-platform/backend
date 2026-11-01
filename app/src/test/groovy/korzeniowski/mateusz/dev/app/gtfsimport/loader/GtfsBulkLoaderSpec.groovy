@@ -4,27 +4,27 @@ import korzeniowski.mateusz.dev.app.PostgresSpec
 import spock.lang.Shared
 import spock.lang.Subject
 
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.AgencyEntityTestFixtures.AGENCY_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.AgencyEntityTestFixtures.AGENCY_2
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarDateEntityTestFixtures.CALENDAR_DATE_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarDateEntityTestFixtures.CALENDAR_DATE_2
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarEntityTestFixtures.CALENDAR_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarEntityTestFixtures.CALENDAR_2
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.FeedInfoEntityTestFixtures.FEED_INFO_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.RouteEntityTestFixtures.ROUTE_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.RouteEntityTestFixtures.ROUTE_2
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.ShapeEntityTestFixtures.SHAPE_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.ShapeEntityTestFixtures.SHAPE_2
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.ShapeEntityTestFixtures.SHAPE_3
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures.STOP_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures.STOP_2
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures.STOP_3
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopTimeEntityTestFixtures.STOP_TIME_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopTimeEntityTestFixtures.STOP_TIME_2
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopTimeEntityTestFixtures.STOP_TIME_3
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.TripEntityTestFixtures.TRIP_1
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.TripEntityTestFixtures.TRIP_2
-import static korzeniowski.mateusz.dev.app.gtfsimport.entity.TripEntityTestFixtures.TRIP_3
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.AgencyEntityTestFixtures.MPK_LODZ
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.AgencyEntityTestFixtures.ZTM_WARSAW
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarDateEntityTestFixtures.WEEKDAYS_ADDED_ON_MAY_DAY
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarDateEntityTestFixtures.WEEKDAYS_REMOVED_ON_CHRISTMAS
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarEntityTestFixtures.WEEKDAYS
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.CalendarEntityTestFixtures.WEEKENDS
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.FeedInfoEntityTestFixtures.MPK_LODZ_FEED_INFO
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.RouteEntityTestFixtures.TRAM_1
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.RouteEntityTestFixtures.BUS_50
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.ShapeEntityTestFixtures.TRAM_1_SHAPE_START
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.ShapeEntityTestFixtures.TRAM_1_SHAPE_MIDDLE
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.ShapeEntityTestFixtures.TRAM_1_SHAPE_END
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures.MANUFAKTURA
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures.PIOTRKOWSKA_CENTRUM
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopEntityTestFixtures.LODZ_FABRYCZNA
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopTimeEntityTestFixtures.TRAM_1_TO_HELENOWEK_AT_MANUFAKTURA
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopTimeEntityTestFixtures.TRAM_1_TO_HELENOWEK_AT_PIOTRKOWSKA
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.StopTimeEntityTestFixtures.TRAM_1_TO_CHOCIANOWICE_AT_PIOTRKOWSKA
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.TripEntityTestFixtures.TRAM_1_TO_HELENOWEK
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.TripEntityTestFixtures.TRAM_1_TO_CHOCIANOWICE
+import static korzeniowski.mateusz.dev.app.gtfsimport.entity.TripEntityTestFixtures.BUS_50_TO_RETKINIA
 import static korzeniowski.mateusz.dev.gtfsdb.jooq.Tables.AGENCY
 import static korzeniowski.mateusz.dev.gtfsdb.jooq.Tables.ROUTES
 import static korzeniowski.mateusz.dev.gtfsdb.jooq.Tables.STOPS
@@ -59,7 +59,7 @@ class GtfsBulkLoaderSpec extends PostgresSpec {
         underTest.replace(fullData())
 
         when:
-        underTest.replace(new GtfsStaticData([AGENCY_1], [], [], [], [], [], [], [], []))
+        underTest.replace(new GtfsStaticData([MPK_LODZ], [], [], [], [], [], [], [], []))
 
         then:
         dsl.fetchCount(AGENCY) == 1
@@ -70,15 +70,15 @@ class GtfsBulkLoaderSpec extends PostgresSpec {
 
     private static GtfsStaticData fullData() {
         new GtfsStaticData(
-            [AGENCY_1, AGENCY_2],
-            [ROUTE_1, ROUTE_2],
-            [TRIP_1, TRIP_2, TRIP_3],
-            [STOP_1, STOP_2, STOP_3],
-            [STOP_TIME_1, STOP_TIME_2, STOP_TIME_3],
-            [CALENDAR_1, CALENDAR_2],
-            [CALENDAR_DATE_1, CALENDAR_DATE_2],
-            [SHAPE_1, SHAPE_2, SHAPE_3],
-            [FEED_INFO_1]
+            [MPK_LODZ, ZTM_WARSAW],
+            [TRAM_1, BUS_50],
+            [TRAM_1_TO_HELENOWEK, TRAM_1_TO_CHOCIANOWICE, BUS_50_TO_RETKINIA],
+            [MANUFAKTURA, PIOTRKOWSKA_CENTRUM, LODZ_FABRYCZNA],
+            [TRAM_1_TO_HELENOWEK_AT_MANUFAKTURA, TRAM_1_TO_HELENOWEK_AT_PIOTRKOWSKA, TRAM_1_TO_CHOCIANOWICE_AT_PIOTRKOWSKA],
+            [WEEKDAYS, WEEKENDS],
+            [WEEKDAYS_ADDED_ON_MAY_DAY, WEEKDAYS_REMOVED_ON_CHRISTMAS],
+            [TRAM_1_SHAPE_START, TRAM_1_SHAPE_MIDDLE, TRAM_1_SHAPE_END],
+            [MPK_LODZ_FEED_INFO]
         )
     }
 }

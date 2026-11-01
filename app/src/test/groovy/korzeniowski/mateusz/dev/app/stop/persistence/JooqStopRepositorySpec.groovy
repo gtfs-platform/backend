@@ -34,8 +34,8 @@ class JooqStopRepositorySpec extends PostgresSpec {
 
     def "should return all stops"() {
         given:
-        insert(StopEntityTestFixtures.STOP_1)
-        insert(StopEntityTestFixtures.STOP_2)
+        insert(StopEntityTestFixtures.MANUFAKTURA)
+        insert(StopEntityTestFixtures.PIOTRKOWSKA_CENTRUM)
 
         when:
         def result = underTest.findAll()
@@ -47,7 +47,7 @@ class JooqStopRepositorySpec extends PostgresSpec {
 
     def "should map stop fields correctly"() {
         given:
-        insert(StopEntityTestFixtures.STOP_1)
+        insert(StopEntityTestFixtures.MANUFAKTURA)
 
         when:
         def stop = underTest.findAll().first()
@@ -63,7 +63,7 @@ class JooqStopRepositorySpec extends PostgresSpec {
 
     def "should exclude stops with null coordinates"() {
         given:
-        insert(StopEntityTestFixtures.STOP_1)
+        insert(StopEntityTestFixtures.MANUFAKTURA)
         dsl.insertInto(STOPS)
                 .set(STOPS.STOP_ID, "no_coords")
                 .set(STOPS.STOP_NAME, "No Coordinates Stop")
