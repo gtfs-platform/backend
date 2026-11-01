@@ -205,7 +205,8 @@ All specs run in one test JVM, so they share one PostgreSQL container (`Postgres
 
 - Read and search the code freely; run builds, tests and other CLI commands to verify work.
 - Read-only git commands (`status`, `diff`, `log`) are fine. Commit, push, or otherwise change git state only when the user asks.
-- Never commit `.claude/` (local worktrees, session data).
+- `.claude/` holds project-shared Claude Code config that belongs in git: `skills/`, `agents/`, `commands/`, `hooks/` and `settings.json`. Commit it like any other change, when the user asks.
+- Never commit what is local to one machine: `.claude/worktrees/` (agent worktrees) and `.claude/settings.local.json` (personal settings).
 - When the user asks a question (naming, approach, design), answer in text only — do not modify any files as a side effect of answering. Only touch files when explicitly asked to implement, create, update, or fix something.
 
 ---
