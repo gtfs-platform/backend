@@ -17,7 +17,7 @@ spring:
       date-time: iso
 
   messages:
-    basename: messages, service/messages, domain/messages
+    basename: messages
     encoding: UTF-8
 
 logging:
