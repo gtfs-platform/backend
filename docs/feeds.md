@@ -1,4 +1,6 @@
-# external-service
+# GTFS feeds
+
+Covers the `feed` (HTTP download), `gtfsimport` (static import) and `realtime` (GTFS-RT) modules.
 
 ## Static GTFS import
 
@@ -17,4 +19,4 @@
 ## GTFS-RT
 
 - Three feeds (`trip_updates`, `vehicle_positions`, `alerts`) fetched in parallel via `StructuredTaskScope.ShutdownOnFailure`
-- Returns parsed `FeedMessage` (protobuf) to `service`
+- Parsed from protobuf `FeedMessage` in the `realtime` module
