@@ -1,8 +1,3 @@
-# Pipelines disabled while there is no runner (the VPS expired). Remove this block to turn CI back on.
-workflow:
-  rules:
-    - when: never
-
 stages:
   - test
 
@@ -26,5 +21,4 @@ test:
     reports:
       junit:
         - "**/build/test-results/test/TEST-*.xml"
-        - "**/build/test-results/integrationTest/TEST-*.xml"
     expire_in: 7 days
