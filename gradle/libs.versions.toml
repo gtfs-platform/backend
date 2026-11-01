@@ -1,0 +1,70 @@
+[versions]
+spring-boot = "4.0.6"
+spring-modulith = "2.0.9"
+lombok = "1.18.36"
+jooq = "3.20.3"
+jooq-plugin = "10.1"
+flyway = "11.14.1"
+caffeine = "3.1.8"
+commons-csv = "1.11.0"
+spock = "2.4-groovy-5.0"
+testcontainers = "2.0.5"
+postgresql = "42.7.10"
+protobuf = "4.34.1"
+protobuf-plugin = "0.10.0"
+archunit = "1.4.2"
+springdoc = "2.8.4"
+swagger-annotations = "2.2.25"
+
+[libraries]
+# BOM
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+
+# Spring Boot starters — version managed by BOM
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
+spring-boot-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+spring-boot-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq" }
+spring-boot-test-mvc = { module = "org.springframework.boot:spring-boot-webmvc-test" }
+spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
+
+# Spring Modulith
+spring-modulith-api = { module = "org.springframework.modulith:spring-modulith-api", version.ref = "spring-modulith" }
+spring-modulith-core = { module = "org.springframework.modulith:spring-modulith-core", version.ref = "spring-modulith" }
+
+# Database
+jooq = { module = "org.jooq:jooq", version.ref = "jooq" }
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+postgresql-jdbc = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+# Lombok
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+
+# Cache
+caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }
+
+# CSV parsing
+commons-csv = { module = "org.apache.commons:commons-csv", version.ref = "commons-csv" }
+
+# Protocol Buffers
+protobuf-java = { module = "com.google.protobuf:protobuf-java", version.ref = "protobuf" }
+protobuf-utils = { module = "com.google.protobuf:protobuf-java-util", version.ref = "protobuf" }
+protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protobuf" }
+
+# OpenAPI
+springdoc-openapi = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+swagger-annotations = { module = "io.swagger.core.v3:swagger-annotations", version.ref = "swagger-annotations" }
+
+# Testing
+spock-core = { module = "org.spockframework:spock-core", version.ref = "spock" }
+spock-spring = { module = "org.spockframework:spock-spring", version.ref = "spock" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers" }
+archunit = { module = "com.tngtech.archunit:archunit", version.ref = "archunit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+jooq-codegen = { id = "nu.studer.jooq", version.ref = "jooq-plugin" }
+protobuf = { id = "com.google.protobuf", version.ref = "protobuf-plugin" }
