@@ -1,3 +1,8 @@
+# Pipelines disabled while there is no runner (the VPS expired). Remove this block to turn CI back on.
+workflow:
+  rules:
+    - when: never
+
 stages:
   - test
 
