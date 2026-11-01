@@ -12,7 +12,8 @@ For feature-level details see `docs/`.
 
 - **Language:** Java 25 (LTS), virtual threads enabled
 - **Framework:** Spring Boot 4.x
-- **Build:** Gradle multi-project (Kotlin DSL) + inline Version Catalog (`settings.gradle.kts`)
+- **Build:** Gradle multi-project (Kotlin DSL), version catalog in `gradle/libs.versions.toml`, convention plugins in `build-logic/`
+- **Modularity:** Spring Modulith (module boundaries) + ArchUnit (domain purity), verified by tests
 - **Database:** PostgreSQL + Flyway migrations
 - **DB access:** jOOQ (generated DSL from Flyway migrations, no JPA)
 - **Cache:** Caffeine (in-process)
@@ -26,28 +27,40 @@ For feature-level details see `docs/`.
 
 ```
 root
-├── app               # Entry point, controllers, Spring config
-├── service           # Business logic
-├── domain            # Pure domain model — no framework dependencies
-├── infrastructure    # jOOQ repos, Flyway, cache wiring
-├── external-service  # GTFS static import + GTFS-RT feed polling
-└── common            # Shared DTOs, exceptions, utils
+├── build-logic       # Convention plugins: mpk.java-, mpk.spring-, mpk.spock-conventions, mpk.jooq-codegen
+├── gradle/libs.versions.toml
+├── gtfs-db           # Flyway migrations + generated jOOQ DSL (korzeniowski.mateusz.dev.gtfsdb.jooq)
+└── app               # The Spring Boot application, packaged by feature
 ```
 
-**Dependency rules** (strictly enforced via Gradle):
+`app` packages under `korzeniowski.mateusz.dev.app` — each direct sub-package is a Spring Modulith application module:
 
-- `domain` → `common`
-- `common` → nothing internal
-- `infrastructure` → `domain`, `common`
-- `external-service` → `domain`, `common`
-- `service` → `domain`, `infrastructure`, `external-service`, `common`
-- `app` → `service`, `common` only
+```
+stop, route, departure   # read API: application service, filters, responses, repository ports
+realtime                 # GTFS-RT parsing and refresh
+gtfsimport               # GTFS static download, CSV parsing, bulk load, import state, scheduler
+feed                     # HTTP download of GTFS feeds (RestClient, feed paths)
+cache                    # Caffeine beans and cache warming
+shared                   # exceptions, paging, sorting, Spring config, API error handling
+```
+
+Inside a module:
+- base package — the module's API, usable by other modules
+- `domain` — framework-free records and enums, exposed via `@NamedInterface("domain")`
+- `web`, `persistence`, other sub-packages — internal to the module
+
+**Dependency rules** (enforced by `ArchitectureSpec`):
+
+- No cycles between modules.
+- A module may use another module's base package and named interfaces only, never its internal sub-packages.
+- `*.domain` packages depend on no framework (Spring, jOOQ, Jackson, Swagger, Lombok).
+- Only `gtfs-db` generates jOOQ code; `app` depends on it.
 
 ---
 
 ## Core Architectural Decisions
 
-**Domain is framework-free.** No Spring, no jOOQ, no Jackson in `domain`.
+**Domain is framework-free.** No Spring, no jOOQ, no Jackson in `*.domain` packages.
 
 **No JPA.** jOOQ only. Generated DSL from the live Flyway schema.
 
@@ -55,7 +68,7 @@ root
 
 **Controllers are thin.** Validate input → call one service method → return DTO.
 
-**Schedulers are dumb.** Each `@Scheduled` task lives in the module whose service it triggers — never in `app`. The task itself only calls one method and returns; all logic stays in the service being called.
+**Schedulers are dumb.** Each `@Scheduled` task lives in the feature module whose service it triggers — never in `shared`. The task itself only calls one method and returns; all logic stays in the service being called.
 
 **Structured concurrency for RT feeds.** Three GTFS-RT feeds fetched in parallel using `StructuredTaskScope.ShutdownOnFailure`.
 
@@ -95,13 +108,13 @@ Controller → Query object (validated HTTP params)
 
 - Records for all immutable value objects and domain entities.
 - Typed ID wrappers (`StopId`, `TripId`, `RouteId`) — never raw `String` as identifiers.
-- Package root: `korzeniowski.mateusz.dev.<module>.<feature>`
+- Package root: `korzeniowski.mateusz.dev.app.<feature>`, domain types in `korzeniowski.mateusz.dev.app.<feature>.domain`
 
 ---
 
 ## Lombok Conventions
 
-- Lombok in Spring modules only (`app`, `service`, `infrastructure`, `external-service`). Not in `domain` or `common`.
+- Lombok in Spring code only. Not in `*.domain` packages or `shared`.
 - `@RequiredArgsConstructor` — preferred constructor injection.
 - Never `@Data`, `@Value`, `@Builder` on domain objects — use records.
 - `@Getter`/`@Setter` only on mutable `@ConfigurationProperties` beans.
@@ -110,8 +123,9 @@ Controller → Query object (validated HTTP params)
 
 ## Gradle Conventions
 
-- `settings.gradle.kts` inline version catalog — single source of truth for all versions and aliases. Never hardcode versions in `build.gradle.kts`.
-- Each module declares only its own direct dependencies.
+- `gradle/libs.versions.toml` — single source of truth for all versions and aliases. Never hardcode versions in `build.gradle.kts`.
+- Shared build configuration lives in `build-logic` convention plugins, never in a root `subprojects {}` block. The root project has no build script.
+- Each project declares only its own direct dependencies.
 
 ---
 
@@ -127,12 +141,12 @@ Controller → Query object (validated HTTP params)
 
 ### Source Layout
 
-Each module has three source sets:
+`app` has three source sets:
 - `src/main/` — production code
-- `src/test/groovy/` — Spock specs
+- `src/test/groovy/` — all Spock specs: unit, DB, Spring context and architecture
 - `src/testFixtures/groovy/` — shared fixtures (pre-built domain objects, factory methods, constants)
 
-`app` additionally reserves `src/integrationTest/groovy/` for future Spring context tests (not yet active).
+All specs run in one test JVM, so they share one PostgreSQL container (`PostgresTestContainer`).
 
 ### Spec Placement and Naming
 
@@ -151,25 +165,31 @@ Each module has three source sets:
 
 - Contain pre-built domain objects, factory methods, and constants reused across specs.
 - No test logic, no assertions, no Spock lifecycle methods (`setup`, `cleanup`, etc.).
-- Shared across modules via the `java-test-fixtures` Gradle plugin.
+- Provided by the `java-test-fixtures` Gradle plugin.
 - Fixture classes are named `<ClassName>TestFixtures` (plural).
-- For immutable records: expose `static final` constants named `ENTITY_1`, `ENTITY_2`, etc. (e.g. `AGENCY_1`, `STOP_TIME_2`). Records have no mutable state, so constants are safe to share across tests.
+- For immutable records: expose `static final` constants named after what the data represents, never numbered (`TRAM_1_TO_HELENOWEK_AT_MANUFAKTURA`, `WEEKDAYS_REMOVED_ON_CHRISTMAS`, `DOWNLOADED_FILE_WITHOUT_CACHING_HEADERS`, not `STOP_TIME_1`). Records have no mutable state, so constants are safe to share across tests.
+- Fixtures across classes describe one coherent sample feed (tram 1 Helenówek – Chocianowice, bus 50, stops Manufaktura / Piotrkowska Centrum / Łódź Fabryczna) and reference each other's ids, so they can be loaded together.
 - For mutable objects: use factory methods with `tap` to return fresh instances per call.
-- Descriptive suffix constants are allowed for special scenarios: `DOWNLOADED_FILE_WITHOUT_CACHING_HEADERS`.
 
-### Spring Integration Tests (`app` module only)
+### Shared PostgreSQL Container
 
-- Testcontainers for PostgreSQL. Full Spring context via `@SpringBootTest`.
-- Live in `src/integrationTest/groovy/` under the `app` module.
-- TC container managed by Spring via `TestContainersConfig` (`@TestConfiguration` + `@ServiceConnection`). No manual container lifecycle code in specs.
+- `PostgresTestContainer` (in `korzeniowski.mateusz.dev.app`, test source set) starts one migrated PostgreSQL per test JVM. Testcontainers' Ryuk removes it at JVM exit. No spec starts or stops a container itself.
 
-### Non-Spring Integration Tests (`infrastructure` module)
+### Spring Integration Tests
+
+- Full Spring context via `@SpringBootTest` + `@Import(TestContainersConfig)`.
+- `TestContainersConfig` exposes `PostgresTestContainer.INSTANCE` as an `@ServiceConnection` bean with `destroyMethod = ""`, so closing a context never stops the shared container.
+
+### Non-Spring Integration Tests
 
 - Tests that hit PostgreSQL directly (no Spring context) — jOOQ repositories, bulk loaders.
-- Live in `src/test/groovy/` of the owning module.
-- Extend `PostgresSpec` (in `korzeniowski.mateusz.dev.infrastructure`), which provides a `@Shared` container, Flyway migrations, and a `DSLContext`. No setup boilerplate in the spec itself.
-- `PostgresSpec` is the one exception to the "no base classes" rule — it exists solely to eliminate identical `setupSpec`/`cleanupSpec` across DB-hitting specs in the same module.
-- One container per spec class (via `@Shared`), not one per test method. Use `setup()` to truncate relevant tables between feature methods when tests write data.
+- Extend `PostgresSpec` (in `korzeniowski.mateusz.dev.app`), which provides a `DSLContext` on the shared container. No setup boilerplate in the spec itself.
+- `PostgresSpec` is the one exception to the "no base classes" rule — it exists solely to eliminate identical `setupSpec`/`cleanupSpec` across DB-hitting specs.
+- The database is shared by all specs, so use `setup()` to truncate the tables a spec writes to.
+
+### Architecture Tests
+
+- `ArchitectureSpec` runs Spring Modulith `verify()` (no module cycles, no access to another module's internal packages) and an ArchUnit rule keeping `*.domain` packages framework-free.
 
 ---
 
@@ -183,12 +203,10 @@ Each module has three source sets:
 
 ## Agent Constraints
 
-- NEVER execute git commands (commit, push, pull, etc.)
-- NEVER run builds, tests, or CLI commands (gradle, java, etc.)
-- NEVER run linters or formatters
-- NEVER search for files or read files speculatively — if a file is needed and not in context, ask the user to add it
-- NEVER read a whole file when only a section is needed — ask the user to provide the relevant part
-- Do not re-read a file just edited — the tool tracks state
+- Read and search the code freely; run builds, tests and other CLI commands to verify work.
+- Read-only git commands (`status`, `diff`, `log`) are fine. Commit, push, or otherwise change git state only when the user asks.
+- `.claude/` holds project-shared Claude Code config that belongs in git: `skills/`, `agents/`, `commands/`, `hooks/` and `settings.json`. Commit it like any other change, when the user asks.
+- Never commit what is local to one machine: `.claude/worktrees/` (agent worktrees) and `.claude/settings.local.json` (personal settings).
 - When the user asks a question (naming, approach, design), answer in text only — do not modify any files as a side effect of answering. Only touch files when explicitly asked to implement, create, update, or fix something.
 
 ---

@@ -1,40 +1,38 @@
 plugins {
+    id("mpk.spring-conventions")
+    id("mpk.spock-conventions")
     alias(libs.plugins.spring.boot)
+    alias(libs.plugins.protobuf)
 }
 
-val integrationTest: SourceSet by sourceSets.creating {
-    compileClasspath += sourceSets.getByName("main").output
-    runtimeClasspath += output + compileClasspath
-}
-
-configurations[integrationTest.implementationConfigurationName]
-    .extendsFrom(configurations[sourceSets.getByName("test").implementationConfigurationName])
-configurations[integrationTest.runtimeOnlyConfigurationName]
-    .extendsFrom(configurations[sourceSets.getByName("test").runtimeOnlyConfigurationName])
-
-tasks.register("integrationTest", Test::class.java) {
-    group = "verification"
-    testClassesDirs = integrationTest.output.classesDirs
-    classpath = integrationTest.runtimeClasspath
-    useJUnitPlatform()
-    shouldRunAfter(tasks.named("test"))
+protobuf {
+    protoc {
+        artifact = libs.protobuf.protoc.get().toString()
+    }
 }
 
 dependencies {
-    implementation(project(":service"))
-    implementation(project(":common"))
+    implementation(project(":gtfs-db"))
 
     implementation(libs.spring.boot.web)
     implementation(libs.spring.boot.validation)
+    implementation(libs.spring.boot.jooq)
+    implementation(libs.spring.modulith.api)
     implementation(libs.springdoc.openapi)
-
-    runtimeOnly(libs.postgresql.jdbc)
-    runtimeOnly(libs.flyway.core)
+    implementation(libs.jooq)
+    implementation(libs.flyway.core)
+    implementation(libs.postgresql.jdbc)
+    implementation(libs.caffeine)
+    implementation(libs.commons.csv)
+    implementation(libs.protobuf.java)
+    implementation(libs.protobuf.utils)
     runtimeOnly(libs.flyway.postgresql)
+    annotationProcessor(libs.spring.boot.configuration.processor)
 
-    testImplementation(libs.spring.boot.test.mvc)
     testImplementation(libs.spock.spring)
-
-    "integrationTestImplementation"(libs.testcontainers.postgresql)
-    "integrationTestImplementation"(libs.spring.boot.testcontainers)
+    testImplementation(libs.spring.boot.test.mvc)
+    testImplementation(libs.spring.boot.testcontainers)
+    testImplementation(libs.testcontainers.postgresql)
+    testImplementation(libs.spring.modulith.core)
+    testImplementation(libs.archunit)
 }

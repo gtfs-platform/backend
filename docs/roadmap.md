@@ -13,7 +13,7 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 
 - Keep and refactor the existing project instead of a rewrite.
 - Java 25 LTS without preview features. `StructuredTaskScope` is replaced by an executor on virtual threads.
-- Modules will be split by feature instead of by layer.
+- Modules are split by feature instead of by layer: Gradle projects `app` + `gtfs-db`, Spring Modulith modules inside `app`.
 - Deployment to the VPS and fixing the GitLab Runner come later.
 
 ## Way of working
@@ -26,7 +26,7 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 ## Plan
 
 1. **Finish the `real-time-parser` branch**
-   - [ ] Commit the current changes as WIP
+   - [x] Commit the current changes as WIP
    - [ ] Replace `StructuredTaskScope` with a virtual-thread executor and remove `--enable-preview`
    - [ ] Fetch the three feeds in parallel, handling each feed's failure separately
    - [ ] Propagate a delay to the following stops of the trip by `stop_sequence`; fall back to the arrival delay
@@ -46,6 +46,9 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
    - [ ] Cache refresh without an empty window
    - [ ] Import on startup when the database is empty
 5. **Split modules by feature**
+   - [x] `build-logic` convention plugins and `gradle/libs.versions.toml`
+   - [x] `gtfs-db` project for migrations and jOOQ codegen
+   - [x] `app` packaged by feature, verified by Spring Modulith and ArchUnit
 6. **Departures from now**
    - [ ] Merge past-midnight trips from the previous service day
    - [ ] Apply RT delays

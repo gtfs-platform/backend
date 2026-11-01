@@ -10,6 +10,7 @@ city-agnostic — switching cities requires only configuration changes.
 | Language   | Java 25, virtual threads                  |
 | Framework  | Spring Boot 4.0.6                         |
 | Build      | Gradle multi-project, Kotlin DSL          |
+| Modularity | Spring Modulith, ArchUnit                 |
 | Database   | PostgreSQL + Flyway migrations            |
 | DB access  | jOOQ (generated DSL, no JPA)              |
 | Cache      | Caffeine (in-process)                     |
@@ -18,28 +19,32 @@ city-agnostic — switching cities requires only configuration changes.
 
 ---
 
-## Module Structure
+## Project Structure
 
 ```
 root
-├── app               # Entry point, controllers, Spring config
-├── service           # Business logic
-├── domain            # Pure domain model — no framework dependencies
-├── infrastructure    # jOOQ repositories, Flyway, cache wiring
-├── external-service  # GTFS static import + GTFS-RT feed polling
-└── common            # Shared DTOs, exceptions, utilities
+├── build-logic                # Gradle convention plugins
+├── gradle/libs.versions.toml  # All dependency and plugin versions
+├── gtfs-db                    # Flyway migrations + generated jOOQ DSL
+└── app                        # Spring Boot application, packaged by feature
 ```
 
-Dependency rules (enforced by Gradle):
+`app` is a modular monolith. Each package under `korzeniowski.mateusz.dev.app` is a Spring Modulith module:
 
-```
-domain           → common
-common           → (nothing internal)
-infrastructure   → domain, common
-external-service → domain, common
-service          → domain, infrastructure, external-service, common
-app              → service, common
-```
+| Module       | Responsibility                                                     |
+|--------------|--------------------------------------------------------------------|
+| `stop`       | Stops API                                                          |
+| `route`      | Routes API                                                         |
+| `departure`  | Departures API, active service resolution                          |
+| `realtime`   | GTFS-RT parsing and refresh                                        |
+| `gtfsimport` | GTFS static download, parsing, bulk load, import scheduler         |
+| `feed`       | HTTP download of GTFS feeds                                        |
+| `cache`      | Caffeine caches and cache warming                                  |
+| `shared`     | Exceptions, paging, sorting, Spring config, API error handling     |
+
+A module's base package is its API; `domain` holds framework-free records exposed to other modules; `web`,
+`persistence` and other sub-packages are internal. `ArchitectureSpec` fails the build on module cycles, on access to
+another module's internals and on framework dependencies in `domain` packages.
 
 ---
 
