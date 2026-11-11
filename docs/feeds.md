@@ -18,5 +18,5 @@ Covers the `feed` (HTTP download), `gtfsimport` (static import) and `realtime` (
 
 ## GTFS-RT
 
-- Three feeds (`trip_updates`, `vehicle_positions`, `alerts`) fetched in parallel via `StructuredTaskScope.ShutdownOnFailure`
+- Three feeds (`trip_updates`, `vehicle_positions`, `alerts`) fetched in parallel on a virtual-thread executor; a failure of any feed fails the whole refresh
 - Parsed from protobuf `FeedMessage` in the `realtime` module
