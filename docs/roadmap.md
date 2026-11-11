@@ -27,7 +27,7 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 
 1. **Finish the `real-time-parser` branch**
    - [x] Commit the current changes as WIP
-   - [ ] Replace `StructuredTaskScope` with a virtual-thread executor and remove `--enable-preview`
+   - [x] Replace `StructuredTaskScope` with a virtual-thread executor and remove `--enable-preview`
    - [ ] Fetch the three feeds in parallel, handling each feed's failure separately
    - [ ] Propagate a delay to the following stops of the trip by `stop_sequence`; fall back to the arrival delay
    - [ ] Scheduler with `fixedDelay`, parser test

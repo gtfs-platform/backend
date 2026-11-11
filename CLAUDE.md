@@ -70,7 +70,7 @@ Inside a module:
 
 **Schedulers are dumb.** Each `@Scheduled` task lives in the feature module whose service it triggers — never in `shared`. The task itself only calls one method and returns; all logic stays in the service being called.
 
-**Structured concurrency for RT feeds.** Three GTFS-RT feeds fetched in parallel using `StructuredTaskScope.ShutdownOnFailure`.
+**No preview features.** Java 25 without `--enable-preview`. The three GTFS-RT feeds are fetched in parallel on a virtual-thread executor (`Executors.newVirtualThreadPerTaskExecutor()`).
 
 **DB stores raw GTFS only.** No domain aggregates in the DB. Repositories map raw rows to domain types; Caffeine holds the aggregates the API serves.
 
