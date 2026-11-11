@@ -11,7 +11,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.StructuredTaskScope;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executors;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -26,19 +27,24 @@ public class GtfsRtServiceImpl implements GtfsRtService {
     @Override
     public void refresh() {
         var feeds = properties.feeds();
-        try (var scope = StructuredTaskScope.open()) {
-            var tripUpdates = scope.fork(() -> fileDownloader.download(feeds.tripUpdatesPath()));
-            scope.fork(() -> fileDownloader.download(feeds.vehiclePositionsPath()));
-            scope.fork(() -> fileDownloader.download(feeds.alertsPath()));
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            var tripUpdates = executor.submit(() -> fileDownloader.download(feeds.tripUpdatesPath()));
+            var vehiclePositions = executor.submit(() -> fileDownloader.download(feeds.vehiclePositionsPath()));
+            var alerts = executor.submit(() -> fileDownloader.download(feeds.alertsPath()));
 
-            scope.join();
+            var tripUpdatesFile = tripUpdates.get();
+            vehiclePositions.get();
+            alerts.get();
 
-            Map<TripId, List<TripDelay>> byTrip = parser.parse(tripUpdates.get().bytes()).stream()
+            Map<TripId, List<TripDelay>> byTrip = parser.parse(tripUpdatesFile.bytes()).stream()
                     .collect(Collectors.groupingBy(TripDelay::tripId));
             tripDelaysCache.invalidateAll();
             tripDelaysCache.putAll(byTrip);
         } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
             throw new RuntimeException("GTFS-RT refresh interrupted", exception);
+        } catch (ExecutionException exception) {
+            throw new RuntimeException("GTFS-RT feed download failed", exception.getCause());
         }
     }
 
