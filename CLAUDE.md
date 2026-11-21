@@ -8,6 +8,14 @@ For feature-level details see `docs/`.
 
 ---
 
+## Platform
+
+This repository is the backend of the `gtfs-platform` GitLab group. What is built and why (product, feature specs, product decisions) belongs in the group's `docs` repository; this repository holds the code and its technical docs — how it is done. Until `docs` exists, that content still lives here in `docs/roadmap.md`, `docs/domain.md` and `docs/gtfs.md`.
+
+Everything written into the repository is in English: code, docs, file names, commit messages, merge requests.
+
+---
+
 ## Stack
 
 - **Language:** Java 25 (LTS), virtual threads enabled
@@ -204,10 +212,43 @@ All specs run in one test JVM, so they share one PostgreSQL container (`Postgres
 ## Agent Constraints
 
 - Read and search the code freely; run builds, tests and other CLI commands to verify work.
-- Read-only git commands (`status`, `diff`, `log`) are fine. Commit, push, or otherwise change git state only when the user asks.
+- Read-only git commands (`status`, `diff`, `log`) are fine. Create branches, commit, push and open merge requests only when the user asks — a request to work on the backlog counts (see Backlog Workflow).
+- Never merge a merge request and never push to `develop` or `main`: they change only when the user merges.
+- History is rewritten only on your own task branch: rebasing it onto `develop` and pushing with `--force-with-lease` is fine.
+- Never skip git hooks or commit signing (`--no-verify`, `--no-gpg-sign`), and never add AI attribution to commits or merge requests.
+- One session works on one task branch. Sessions running in parallel each get their own git worktree under `.claude/worktrees/` (git-ignored); the default is a single session in the main checkout.
 - `.claude/` holds project-shared Claude Code config that belongs in git: `skills/`, `agents/`, `commands/`, `hooks/` and `settings.json`. Commit it like any other change, when the user asks.
-- Never commit what is local to one machine: `.claude/worktrees/` (agent worktrees) and `.claude/settings.local.json` (personal settings).
+- Never commit what is local to one machine: `.claude/worktrees/` and `.claude/settings.local.json`.
 - When the user asks a question (naming, approach, design), answer in text only — do not modify any files as a side effect of answering. Only touch files when explicitly asked to implement, create, update, or fix something.
+
+---
+
+## Backlog Workflow
+
+The backlog is the **Plan** section of `docs/roadmap.md`. Each unchecked `- [ ]` item is one task, delivered as one merge request into `develop`; items are done in the order they appear. When the user asks to work on the backlog ("take the next task", "work through the roadmap"), that request is the go-ahead to create a branch, commit, push and open a merge request for that one task.
+
+**Picking a task**
+- Take the first unchecked item. A task that builds on an open merge request waits until it is merged; tell the user which merge request waits for them.
+- Items marked as waiting for a decision are not ready: ask the user the question and stop.
+- If what "done" means is unclear from the item, ask before writing code, not after.
+
+**Delivering it**
+1. Branch from the fresh `origin/develop`, named after the task in kebab-case (`real-time-parser`, `departures`).
+2. Implement it within the item's scope. Anything else noticed on the way is not fixed here: add it to the roadmap as a new item, or mention it in the merge request.
+3. `./gradlew check` passes locally.
+4. Commit in the repository's convention, `<branch> | <scope>: <summary>` (`departures | app: add endpoint for departures per stop`). The last commit ticks the item in `docs/roadmap.md`; the tick reaches `develop` only when the user merges, so a checked item on `develop` always means merged.
+5. Push the branch and open a merge request into `develop` through the GitLab MCP tools. Wait for a green pipeline and fix failures. The description says what was done, how it was verified, and what the user should look at.
+6. Stop and report the merge request link. **The user merges.**
+
+Review comments are addressed in new commits on the same branch, with a reply in each discussion. When `develop` moves and the merge request conflicts, rebase onto `origin/develop`, run `./gradlew check` again and push with `--force-with-lease`; if the conflict is about behaviour, not text, ask the user.
+
+**Stop and ask the user** when the task needs a decision that is theirs (API shape, naming visible to clients, a new dependency, a change to these rules), when tests or CI stay red after a few honest attempts, or when the task turns out much larger than the item suggests — then propose how to split it.
+
+**Planned, not in place yet.** Until this section says otherwise, it is one task per request and the user merges.
+- Feature specs in the `docs` repository replace roadmap items; their acceptance criteria map one-to-one to Spock feature method names.
+- A reviewer agent — a separate session with fresh context — reviews each merge request against the spec and comments in it; the implementing agent addresses the comments, for a few rounds at most.
+- Merge requests are merged one at a time; the rest rebase onto the new `develop`. Later the agent merges on its own once CI and review are green.
+- Which agent runs when is decided by a deterministic script or CI job, not by an agent.
 
 ---
 
