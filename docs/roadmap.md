@@ -14,14 +14,15 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 - Keep and refactor the existing project instead of a rewrite.
 - Java 25 LTS without preview features. `StructuredTaskScope` is replaced by an executor on virtual threads.
 - Modules are split by feature instead of by layer: Gradle projects `app` + `gtfs-db`, Spring Modulith modules inside `app`.
-- Deployment to the VPS and fixing the GitLab Runner come later.
+- Deployment to the VPS comes later.
+- The `gtfs-platform` GitLab group is split into repositories: `gitlab-profile` (group page README), `docs` (the domain and the product: what and why), backend (this repository: how), `mobile`, `infra`. Locally they are cloned side by side in one workspace folder.
 
 ## Way of working
 
-- One agent session at a time, in the main checkout, on the branch open in IntelliJ.
-- Feature branches start from `develop`; `main` and `develop` are protected later and change only through merge requests.
-- Tooling from the `mk-tools` marketplace: `/new-task:new-task`, `/commit:commit`, `secret-guard`.
-- Commits are signed with an SSH key, without a `Co-Authored-By` trailer.
+- The agent works through this plan one item at a time, one merge request per item, as described in `CLAUDE.md` (Backlog Workflow). The user merges.
+- By default one agent session in the main checkout; parallel sessions each get their own worktree.
+- Feature branches start from `develop`; `main` and `develop` change only through merge requests.
+- Commits are signed with an SSH key, without AI attribution.
 
 ## Plan
 
@@ -33,6 +34,7 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
    - [ ] Scheduler with `fixedDelay`, parser test
 2. **Tooling**
    - [ ] New, short CLAUDE.md describing the actual state, with agent permissions
+   - [ ] Project skills and hooks in `.claude/`: a commit skill (split into commits, message convention) and a merge request skill replacing the steps written out in `CLAUDE.md`; hooks blocking merges and pushes to `develop` and `main`
    - [ ] `compose.yaml` instead of `start-db.sh`
 3. **Quick fixes from the review**
    - [ ] 404 for an unknown stop in the departures endpoint
@@ -65,6 +67,5 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 ## Open questions
 
 - Stop grouping: a group of poles with the same name, or a single pole?
-- Plugin naming: merge `new-task` and `commit` into one `git` plugin (`/git:new-task`, `/git:commit`)?
-- When to move `mpk-lodz-api` into the `gtfs-platform` folder?
+- Rename `mpk-lodz-api` to a city-agnostic name when moving it into the `gtfs-platform` workspace?
 - Move the password from `application-dev.yaml` to an environment variable as part of step 2?
