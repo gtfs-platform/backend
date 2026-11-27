@@ -10,9 +10,9 @@ For feature-level details see `docs/`.
 
 ## Platform
 
-This repository is the backend of the `gtfs-platform` GitLab group. What is built and why (product, feature specs, product decisions) belongs in the group's `docs` repository; this repository holds the code and its technical docs — how it is done. Until `docs` exists, that content still lives here in `docs/roadmap.md`, `docs/domain.md` and `docs/gtfs.md`.
+This repository is the backend of the `gtfs-platform` GitLab group. The rules shared by every repository of the group — language, agent constraints, branches and worktrees, work that spans repositories — live in the group's `ai-workspace` repository and load through the `CLAUDE.md` of the local `gtfs-platform/` directory; this file adds what is specific to the backend.
 
-Everything written into the repository is in English: code, docs, file names, commit messages, merge requests.
+What is built and why (product, feature specs, product decisions) belongs in the group's `docs` repository; this repository holds the code and its technical docs — how it is done. Until that content moves to `docs`, it still lives here in `docs/roadmap.md`, `docs/domain.md` and `docs/gtfs.md`.
 
 ---
 
@@ -211,15 +211,10 @@ All specs run in one test JVM, so they share one PostgreSQL container (`Postgres
 
 ## Agent Constraints
 
-- Read and search the code freely; run builds, tests and other CLI commands to verify work.
-- Read-only git commands (`status`, `diff`, `log`) are fine. Create branches, commit, push and open merge requests only when the user asks — a request to work on the backlog counts (see Backlog Workflow).
-- Never merge a merge request and never push to `develop` or `main`: they change only when the user merges.
-- History is rewritten only on your own task branch: rebasing it onto `develop` and pushing with `--force-with-lease` is fine.
-- Never skip git hooks or commit signing (`--no-verify`, `--no-gpg-sign`), and never add AI attribution to commits or merge requests.
-- One session works on one task branch. Sessions running in parallel each get their own git worktree under `.claude/worktrees/` (git-ignored); the default is a single session in the main checkout.
-- `.claude/` holds project-shared Claude Code config that belongs in git: `skills/`, `agents/`, `commands/`, `hooks/` and `settings.json`. Commit it like any other change, when the user asks.
-- Never commit what is local to one machine: `.claude/worktrees/` and `.claude/settings.local.json`.
-- When the user asks a question (naming, approach, design), answer in text only — do not modify any files as a side effect of answering. Only touch files when explicitly asked to implement, create, update, or fix something.
+The platform-wide constraints in `ai-workspace` apply here. In addition:
+
+- A request to work on the backlog counts as the user asking to branch, commit, push and open a merge request (see Backlog Workflow).
+- `.claude/` holds the Claude Code config specific to the backend that belongs in git: `skills/`, `agents/`, `commands/`, `hooks/` and `settings.json`. Config shared by the whole platform lives in `ai-workspace`.
 
 ---
 
