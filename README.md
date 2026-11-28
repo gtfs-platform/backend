@@ -1,6 +1,6 @@
-# mpk-lodz-api
+# backend
 
-REST API for public transit data. Consumes GTFS static feeds (stops, routes, schedules) and GTFS-RT real-time feeds (trip updates, vehicle positions, alerts). Reference implementation uses Łódź, Poland open data, but the architecture is
+The backend of [gtfs-platform](https://gitlab.com/groups/m4teusz-korzeniowski/gtfs-platform): `gtfs-api`, a REST API for public transit data. Consumes GTFS static feeds (stops, routes, schedules) and GTFS-RT real-time feeds (trip updates, vehicle positions, alerts). Reference implementation uses Łódź, Poland open data, but the architecture is
 city-agnostic — switching cities requires only configuration changes.
 
 ## Stack
@@ -75,7 +75,7 @@ profile:
 
 | Property                                   | Description                                                           |
 |--------------------------------------------|-----------------------------------------------------------------------|
-| `spring.datasource.url`                    | PostgreSQL JDBC URL, e.g. `jdbc:postgresql://localhost:5432/mpk_lodz` |
+| `spring.datasource.url`                    | PostgreSQL JDBC URL, e.g. `jdbc:postgresql://localhost:5432/gtfs`     |
 | `spring.datasource.username`               | DB user                                                               |
 | `spring.datasource.password`               | DB password                                                           |
 | `gtfs.client.base-url`                     | Base URL of the GTFS feed provider                                    |
