@@ -15,14 +15,15 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 - Java 25 LTS without preview features. `StructuredTaskScope` is replaced by an executor on virtual threads.
 - Modules are split by feature instead of by layer: Gradle projects `app` + `gtfs-db`, Spring Modulith modules inside `app`.
 - Deployment to the VPS comes later.
-- The `gtfs-platform` GitLab group is split into repositories: `gitlab-profile` (group page README), `docs` (the domain and the product: what and why), `ai-workspace` (agent rules and Claude Code config shared by all repositories), `backend` (this repository: how), `mobile`, `infra`. Locally they are cloned side by side in one workspace folder.
+- The `gtfs-platform` GitHub organization is split into repositories: `.github` (organization profile README), `docs` (the domain and the product: what and why), `ai-workspace` (agent rules and Claude Code config shared by all repositories), `backend` (this repository: how), `mobile`, `infra`. Locally they are cloned side by side in one workspace folder.
 - The repository `mpk-lodz-api` is renamed to `backend`, a city-agnostic name; the application is `gtfs-api`, its database `gtfs` with the user `gtfs_user`, the convention plugins `gtfs.*`.
+- The platform moves from GitLab to the GitHub organization `gtfs-platform`; `.gitlab-ci.yml` stays until CI moves to GitHub Actions.
 
 ## Way of working
 
-- The agent works through this plan one item at a time, one merge request per item, as described in `CLAUDE.md` (Backlog Workflow). The agent merges its merge request once the pipeline is green.
+- The agent works through this plan one item at a time, one pull request per item, as described in `CLAUDE.md` (Backlog Workflow). The agent merges its pull request once the pipeline is green.
 - By default one agent session in the main checkout; parallel sessions each get their own worktree.
-- Feature branches start from `develop`; `main` and `develop` change only through merge requests.
+- Feature branches start from `develop`; `main` and `develop` change only through pull requests.
 - Commits are signed with an SSH key, without AI attribution.
 
 ## Plan
@@ -35,7 +36,7 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
    - [ ] Scheduler with `fixedDelay`, parser test
 2. **Tooling**
    - [ ] New, short CLAUDE.md describing the actual state, with agent permissions
-   - [ ] Project skills and hooks in `.claude/`: a commit skill (split into commits, message convention) and a merge request skill replacing the steps written out in `CLAUDE.md`; hooks blocking direct pushes to `develop` and `main`
+   - [ ] Project skills and hooks in `.claude/`: a commit skill (split into commits, message convention) and a pull request skill replacing the steps written out in `CLAUDE.md`; hooks blocking direct pushes to `develop` and `main`
    - [ ] `compose.yaml` instead of `start-db.sh`
 3. **Quick fixes from the review**
    - [ ] 404 for an unknown stop in the departures endpoint
