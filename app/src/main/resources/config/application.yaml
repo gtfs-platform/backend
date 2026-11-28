@@ -3,7 +3,7 @@ gtfs:
 
 spring:
   application:
-    name: mpk-lodz-api
+    name: gtfs-api
   threads:
     virtual:
       enabled: true

@@ -35,7 +35,7 @@ What is built and why (product, feature specs, product decisions) belongs in the
 
 ```
 root
-├── build-logic       # Convention plugins: mpk.java-, mpk.spring-, mpk.spock-conventions, mpk.jooq-codegen
+├── build-logic       # Convention plugins: gtfs.java-, gtfs.spring-, gtfs.spock-conventions, gtfs.jooq-codegen
 ├── gradle/libs.versions.toml
 ├── gtfs-db           # Flyway migrations + generated jOOQ DSL (korzeniowski.mateusz.dev.gtfsdb.jooq)
 └── app               # The Spring Boot application, packaged by feature

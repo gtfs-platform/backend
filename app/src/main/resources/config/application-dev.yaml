@@ -1,7 +1,7 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/mpk_lodz
-    username: mpk_lodz_user
+    url: jdbc:postgresql://localhost:5432/gtfs
+    username: gtfs_user
     password: 2137
     driver-class-name: org.postgresql.Driver
 

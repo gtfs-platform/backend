@@ -22,7 +22,7 @@ public class AppConfig {
     public OpenAPI openAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("MPK API")
+                        .title("GTFS API")
                         .description("Public transit API consuming GTFS static and GTFS-RT feeds")
                         .version("1.0.0"));
     }

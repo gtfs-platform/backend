@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-CONTAINER_NAME=mpk-lodz-db
+CONTAINER_NAME=gtfs-api-db
 
 if ! docker info >/dev/null 2>&1; then
   echo "Docker daemon is not running."

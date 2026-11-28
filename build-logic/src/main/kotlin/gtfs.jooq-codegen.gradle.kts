@@ -2,7 +2,7 @@ import nu.studer.gradle.jooq.JooqGenerate
 import org.jooq.meta.jaxb.Jdbc
 
 plugins {
-    id("mpk.java-conventions")
+    id("gtfs.java-conventions")
     id("nu.studer.jooq")
 }
 

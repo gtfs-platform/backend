@@ -15,7 +15,8 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 - Java 25 LTS without preview features. `StructuredTaskScope` is replaced by an executor on virtual threads.
 - Modules are split by feature instead of by layer: Gradle projects `app` + `gtfs-db`, Spring Modulith modules inside `app`.
 - Deployment to the VPS comes later.
-- The `gtfs-platform` GitLab group is split into repositories: `gitlab-profile` (group page README), `docs` (the domain and the product: what and why), `ai-workspace` (agent rules and Claude Code config shared by all repositories), backend (this repository: how), `mobile`, `infra`. Locally they are cloned side by side in one workspace folder.
+- The `gtfs-platform` GitLab group is split into repositories: `gitlab-profile` (group page README), `docs` (the domain and the product: what and why), `ai-workspace` (agent rules and Claude Code config shared by all repositories), `backend` (this repository: how), `mobile`, `infra`. Locally they are cloned side by side in one workspace folder.
+- The repository `mpk-lodz-api` is renamed to `backend`, a city-agnostic name; the application is `gtfs-api`, its database `gtfs` with the user `gtfs_user`, the convention plugins `gtfs.*`.
 
 ## Way of working
 
@@ -67,5 +68,4 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 ## Open questions
 
 - Stop grouping: a group of poles with the same name, or a single pole?
-- Rename `mpk-lodz-api` to a city-agnostic name when moving it into the `gtfs-platform` workspace?
 - Move the password from `application-dev.yaml` to an environment variable as part of step 2?

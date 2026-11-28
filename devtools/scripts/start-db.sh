@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-CONTAINER_NAME=mpk-lodz-db
-DB_NAME=mpk_lodz
-DB_USER=mpk_lodz_user
+CONTAINER_NAME=gtfs-api-db
+DB_NAME=gtfs
+DB_USER=gtfs_user
 DB_PASS=2137
 DB_PORT=5432
 IMAGE_NAME=postgres:17-alpine

@@ -8,7 +8,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "mpk-lodz-api"
+rootProject.name = "gtfs-api"
 
 include(
     "app",
