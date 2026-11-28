@@ -13,7 +13,7 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses
 class ArchitectureSpec extends Specification {
     @Subject
     @Shared
-    ApplicationModules underTest = ApplicationModules.of(MpkLodzApiApplication)
+    ApplicationModules underTest = ApplicationModules.of(GtfsApiApplication)
 
     @Shared
     JavaClasses productionClasses = new ClassFileImporter()

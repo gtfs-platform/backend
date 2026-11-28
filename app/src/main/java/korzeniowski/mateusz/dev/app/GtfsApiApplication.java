@@ -6,9 +6,9 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 @SpringBootApplication
 @ConfigurationPropertiesScan
-public class MpkLodzApiApplication {
+public class GtfsApiApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(MpkLodzApiApplication.class, args);
+        SpringApplication.run(GtfsApiApplication.class, args);
     }
 }
