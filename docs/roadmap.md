@@ -19,7 +19,7 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 
 ## Way of working
 
-- The agent works through this plan one item at a time, one merge request per item, as described in `CLAUDE.md` (Backlog Workflow). The user merges.
+- The agent works through this plan one item at a time, one merge request per item, as described in `CLAUDE.md` (Backlog Workflow). The agent merges its merge request once the pipeline is green.
 - By default one agent session in the main checkout; parallel sessions each get their own worktree.
 - Feature branches start from `develop`; `main` and `develop` change only through merge requests.
 - Commits are signed with an SSH key, without AI attribution.
@@ -34,7 +34,7 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
    - [ ] Scheduler with `fixedDelay`, parser test
 2. **Tooling**
    - [ ] New, short CLAUDE.md describing the actual state, with agent permissions
-   - [ ] Project skills and hooks in `.claude/`: a commit skill (split into commits, message convention) and a merge request skill replacing the steps written out in `CLAUDE.md`; hooks blocking merges and pushes to `develop` and `main`
+   - [ ] Project skills and hooks in `.claude/`: a commit skill (split into commits, message convention) and a merge request skill replacing the steps written out in `CLAUDE.md`; hooks blocking direct pushes to `develop` and `main`
    - [ ] `compose.yaml` instead of `start-db.sh`
 3. **Quick fixes from the review**
    - [ ] 404 for an unknown stop in the departures endpoint
