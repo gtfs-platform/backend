@@ -232,7 +232,7 @@ The backlog is the **Plan** section of `docs/roadmap.md`. Each unchecked `- [ ]`
 2. Implement it within the item's scope. Anything else noticed on the way is not fixed here: add it to the roadmap as a new item, or mention it in the pull request.
 3. `./gradlew check` passes locally.
 4. Commit in the repository's convention, `<branch> | <scope>: <summary>` (`departures | app: add endpoint for departures per stop`). The last commit ticks the item in `docs/roadmap.md`; the tick reaches `develop` only with the merge, so a checked item on `develop` always means merged.
-5. Push the branch and open a pull request into `develop` with `gh`. Wait for a green pipeline and fix failures; until CI runs on GitHub, `./gradlew check` passing locally stands in for the pipeline. The description says what was done, how it was verified, and what the user should look at.
+5. Push the branch and open a pull request into `develop` with `gh`. Wait for a green pipeline (the `test` check of GitHub Actions) and fix failures. The description says what was done, how it was verified, and what the user should look at.
 6. Merge it yourself once the pipeline is green, then report the pull request link. A red pipeline is never merged: fix it, or stop and ask the user.
 
 Review comments are addressed in new commits on the same branch, with a reply in each discussion. When `develop` moves and the pull request conflicts, rebase onto `origin/develop`, run `./gradlew check` again and push with `--force-with-lease`; if the conflict is about behaviour, not text, ask the user.
