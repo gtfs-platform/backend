@@ -1,5 +1,5 @@
 plugins {
-    id("mpk.java-conventions")
+    id("gtfs.java-conventions")
 }
 
 val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")

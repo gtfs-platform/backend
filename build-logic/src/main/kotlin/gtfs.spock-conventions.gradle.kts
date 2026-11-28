@@ -1,7 +1,7 @@
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
-    id("mpk.java-conventions")
+    id("gtfs.java-conventions")
     groovy
     jacoco
     `java-test-fixtures`

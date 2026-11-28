@@ -1,6 +1,6 @@
 plugins {
-    id("mpk.spring-conventions")
-    id("mpk.spock-conventions")
+    id("gtfs.spring-conventions")
+    id("gtfs.spock-conventions")
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.protobuf)
 }

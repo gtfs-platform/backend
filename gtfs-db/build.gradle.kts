@@ -1,5 +1,5 @@
 plugins {
-    id("mpk.jooq-codegen")
+    id("gtfs.jooq-codegen")
 }
 
 dependencies {
