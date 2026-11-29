@@ -17,7 +17,6 @@ Backend for checking public transit timetables in Łódź, built as a showcase o
 - Deployment to the VPS comes later.
 - The `gtfs-platform` GitHub organization is split into repositories: `.github` (organization profile README), `docs` (the domain and the product: what and why), `ai-workspace` (agent rules and Claude Code config shared by all repositories), `backend` (this repository: how), `mobile`, `infra`. Locally they are cloned side by side in one workspace folder.
 - The repository `mpk-lodz-api` is renamed to `backend`, a city-agnostic name; the application is `gtfs-api`, its database `gtfs` with the user `gtfs_user`, the convention plugins `gtfs.*`.
-- The platform moves from GitLab to the GitHub organization `gtfs-platform`; `.gitlab-ci.yml` stays until CI moves to GitHub Actions.
 
 ## Way of working
 
