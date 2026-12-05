@@ -1,18 +1,16 @@
 # CLAUDE.md
 
-Public transit app consuming GTFS (static) and GTFS-RT (realtime) feeds. Java 25 + Spring Boot 4 backend, mobile frontend (out of scope).
+Public transit API consuming GTFS (static) and GTFS-RT (realtime) feeds. Java 25 + Spring Boot 4; the Android app that consumes it lives in `mobile`.
 
 **Design goal:** City-agnostic — switching cities requires only config changes, not code changes.
-
-For feature-level details see `docs/`.
 
 ---
 
 ## Platform
 
-This repository is the backend of the `gtfs-platform` GitHub organization. The rules shared by every repository of the organization — language, agent constraints, branches and worktrees, work that spans repositories — live in the organization's `ai-workspace` repository and load through the `CLAUDE.md` of the local `gtfs-platform/` directory; this file adds what is specific to the backend.
+This repository is the backend of the `gtfs-platform` GitHub organization. The rules shared by every repository — issues, how the agent works, agent constraints, branches and worktrees — live in the organization's `ai-workspace` repository and load through the `CLAUDE.md` of the local `gtfs-platform/` directory; this file adds what is specific to the backend.
 
-What is built and why (product, feature specs, product decisions) belongs in the organization's `docs` repository; this repository holds the code and its technical docs — how it is done. Until that content moves to `docs`, it still lives here in `docs/roadmap.md`, `docs/domain.md` and `docs/gtfs.md`.
+What is built and why belongs in the organization's `docs` repository: the product, and each Feature as an issue there. This repository holds the code and its technical docs: `docs/domain.md`, `docs/gtfs.md`, `docs/feeds.md`. A decision about the backend is one file in `docs/decisions/`; the scope of the rebuild is in `docs/decisions/rebuild-scope.md`.
 
 ---
 
@@ -161,7 +159,7 @@ All specs run in one test JVM, so they share one PostgreSQL container (`Postgres
 - Every spec lives in the **same package** as the class under test.
 - Spec classes are named `<ClassName>Spec`.
 - The class under test is assigned to a field named `underTest` annotated with `@Subject`.
-- Feature method names are full English sentences: `def "should return stop when id is valid"`.
+- Feature method names are full English sentences saying what the spec actually checks, readable without its code: `def "should return stop when id is valid"`.
 
 ### Unit Tests
 
@@ -209,51 +207,33 @@ All specs run in one test JVM, so they share one PostgreSQL container (`Postgres
 
 ---
 
-## Agent Constraints
+## Delivering a Task
 
-The platform-wide constraints in `ai-workspace` apply here. In addition:
+A Task or Bug of this repository is delivered as the platform rules say: plan as a comment on the issue, approved by the user; one branch from `origin/develop`, one pull request into `develop` that closes it. In addition:
 
-- A request to work on the backlog counts as the user asking to branch, commit, push and open a pull request (see Backlog Workflow).
-- `.claude/` holds the Claude Code config specific to the backend that belongs in git: `skills/`, `agents/`, `commands/`, `hooks/` and `settings.json`. Config shared by the whole platform lives in `ai-workspace`.
-
----
-
-## Backlog Workflow
-
-The backlog is the **Plan** section of `docs/roadmap.md`. Each unchecked `- [ ]` item is one task, delivered as one pull request into `develop`; items are done in the order they appear. When the user asks to work on the backlog ("take the next task", "work through the roadmap"), that request is the go-ahead to create a branch, commit, push, open a pull request and merge it for that one task.
-
-**Picking a task**
-- Take the first unchecked item. A task that builds on an open pull request waits until it is merged; tell the user which pull request blocks it and why it is not merged.
-- Items marked as waiting for a decision are not ready: ask the user the question and stop.
-- If what "done" means is unclear from the item, ask before writing code, not after.
-
-**Delivering it**
-1. Branch from the fresh `origin/develop`, named after the task in kebab-case (`real-time-parser`, `departures`).
-2. Implement it within the item's scope. Anything else noticed on the way is not fixed here: add it to the roadmap as a new item, or mention it in the pull request.
-3. `./gradlew check` passes locally.
-4. Commit in the repository's convention, `<branch> | <scope>: <summary>` (`departures | app: add endpoint for departures per stop`). The last commit ticks the item in `docs/roadmap.md`; the tick reaches `develop` only with the merge, so a checked item on `develop` always means merged.
-5. Push the branch and open a pull request into `develop` with `gh`. Wait for a green pipeline (the `test` check of GitHub Actions) and fix failures. The description says what was done, how it was verified, and what the user should look at.
-6. Merge it yourself once the pipeline is green, then report the pull request link. A red pipeline is never merged: fix it, or stop and ask the user.
-
-Review comments are addressed in new commits on the same branch, with a reply in each discussion. When `develop` moves and the pull request conflicts, rebase onto `origin/develop`, run `./gradlew check` again and push with `--force-with-lease`; if the conflict is about behaviour, not text, ask the user.
-
-**Stop and ask the user** when the task needs a decision that is theirs (API shape, naming visible to clients, a new dependency, a change to these rules), when tests or CI stay red after a few honest attempts, or when the task turns out much larger than the item suggests — then propose how to split it.
-
-**Planned, not in place yet.** Until this section says otherwise, it is one task per request, merged by the agent on a green pipeline.
-- Feature specs in the `docs` repository replace roadmap items; their acceptance criteria map one-to-one to Spock feature method names.
-- A reviewer agent — a separate session with fresh context — reviews each pull request against the spec and comments in it; the implementing agent addresses the comments, for a few rounds at most.
-- Pull requests are merged one at a time; the rest rebase onto the new `develop`. The agent merges only once both the pipeline and the review are green.
-- Which agent runs when is decided by a deterministic script or CI job, not by an agent.
+- `./gradlew check` passes locally before every push, and again after a rebase onto `origin/develop`.
+- The pull request is merged once the `test` check of GitHub Actions is green. A red pipeline is never merged; when it stays red after a few honest attempts, say why in a comment on the Task and stop.
+- Review comments are answered with new commits on the same branch and a reply in each discussion.
+- A Task that changes what this file or `README.md` describes (the cache, the import, the feeds, the endpoints) updates them in the same pull request.
+- The REST API is the contract with `mobile`: a change to a path, a parameter, a response field or a status code is approved by the user before it is implemented.
+- `./gradlew check` runs in several worktrees at once without collisions: each test JVM starts its own PostgreSQL container on a free port. Running several copies of the application is not set up yet (#38).
 
 ---
 
 ## Runtime Constraints
 
-- **Heap budget:** 2–3 GB (`-Xmx2g`/`-Xmx3g`) on a 12 GB VPS shared with OS and CI.
+- The backend runs as a container on a 12 GB VPS, next to PostgreSQL and Caddy; no CI runners or agents run there.
+- Measured with Łódź: the import fails at `-Xmx256m` (all of `stop_times` is held in memory) and passes at `-Xmx512m`, the process peaking at about 800 MB; between imports the live heap is under 70 MB.
+- The heap of the import grows with the largest feed (Warsaw, estimated: 1.4–2.8 GB) until #33. Keep the heap within 3 GB.
 - Do not hold large GTFS entity lists in Caffeine. Cache compact domain objects only.
 
 ---
 
 ## Out of Scope
 
-Authentication, frontend, Docker, push notifications, historical analytics.
+What the product leaves out (`docs/product.md` in the `docs` repository, Out of Scope) is not built here. In the backend itself:
+
+- No history of live data: only the current state of each feed is kept.
+- The app is in `mobile`; this repository serves no frontend.
+
+Not out of scope any more: the container image (#41, #38), who may call the API (#13), accounts and alert notifications (Release 4 in `docs/product.md`).
