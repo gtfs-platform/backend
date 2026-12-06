@@ -1,7 +1,8 @@
 # backend
 
-The backend of [gtfs-platform](https://github.com/gtfs-platform): `gtfs-api`, a REST API for public transit data. Consumes GTFS static feeds (stops, routes, schedules) and GTFS-RT real-time feeds (trip updates, vehicle positions, alerts). Reference implementation uses Łódź, Poland open data, but the architecture is
-city-agnostic — switching cities requires only configuration changes.
+The backend of [gtfs-platform](https://github.com/gtfs-platform): `gtfs-api`, a REST API for public transit data. Consumes GTFS static feeds (stops, routes, schedules) and GTFS-RT real-time feeds (trip updates, vehicle positions, alerts). Reference implementation uses Łódź, Poland open data. The aim is a city-agnostic
+architecture where switching cities requires only configuration changes; today the application serves one feed, and
+the `Europe/Warsaw` time zone and the route types (`0` tram, `3` bus) are fixed in code.
 
 ## Stack
 
@@ -93,8 +94,9 @@ Sensitive values (password) should be supplied via environment variables rather 
 ./gradlew :app:bootRun --args='--spring.profiles.active=dev'
 ```
 
-On the first startup, the application will import the GTFS static feed and warm the cache before serving requests.
-Subsequent startups only re-import if the feed has changed (ETag / Last-Modified check).
+On startup the application warms the cache from what is already in the database; it does not import. The first import
+runs on the first tick of the import scheduler (see Schedulers), so a fresh database serves no stops or routes until
+then (#31). Later ticks re-import only if the feed has changed (ETag / Last-Modified check).
 
 ---
 
@@ -177,6 +179,9 @@ Returns full details for a single stop, including its coordinates and the routes
 }
 ```
 
+`routes` holds the ids of the routes serving the stop, although the spec describes them as short names; in Łódź the two
+are the same (#19).
+
 Returns `404` if the stop ID is not found in cache.
 
 ---
@@ -189,10 +194,12 @@ Returns all routes, sorted by type then by short name (natural sort order).
 
 **Query parameters:**
 
-| Parameter   | Type   | Description                            |
-|-------------|--------|----------------------------------------|
-| `shortName` | string | Exact match filter, e.g. `55A`         |
-| `type`      | int    | GTFS route type: `0` = Tram, `3` = Bus |
+| Parameter    | Type   | Description                                                          |
+|--------------|--------|----------------------------------------------------------------------|
+| `shortName`  | string | Partial, case-insensitive match, e.g. `55` also returns `155`, `55A` |
+| `type.value` | int    | GTFS route type: `0` = Tram, `3` = Bus                               |
+
+The type filter is bound from a nested object, so only `type.value=0` works; `type=0` answers `400` (#10).
 
 **Response:** `List<RouteResponse>`
 
@@ -225,7 +232,7 @@ Returns scheduled departures for a stop on a given service date, optionally filt
 | Parameter   | Type         | Default              | Description                                                                                        |
 |-------------|--------------|----------------------|----------------------------------------------------------------------------------------------------|
 | `date`      | `yyyy-MM-dd` | Current service date | If omitted, uses today; if the current time is before 04:00, uses yesterday (previous service day) |
-| `shortName` | string       | —                    | Filter by exact route short name                                                                   |
+| `shortName` | string       | —                    | Filter by route short name, exact but case-insensitive                                             |
 | `routeType` | int          | —                    | Filter by route type: `0` = Tram, `3` = Bus                                                        |
 
 **Response:** `List<DepartureResponse>`, sorted by departure time
@@ -244,7 +251,7 @@ Returns scheduled departures for a stop on a given service date, optionally filt
 
 `departureTime` may exceed `24:00:00` for trips that run past midnight on the same service day.
 
-Returns `404` if `stopId` is not found.
+An unknown `stopId` answers `200` with an empty list, not `404` (#30).
 
 ---
 
@@ -256,9 +263,10 @@ Cron-based, configured via `gtfs.import.cron` (dev default: every 2 minutes).
 
 On each tick:
 
-1. Issues a conditional HTTP GET to the static feed URL (sends ETag / Last-Modified headers from the previous response).
-2. If the server returns `304 Not Modified`, does nothing.
-3. If the feed has changed, downloads the ZIP, parses all GTFS files, writes to PostgreSQL inside a transaction, then
+1. Sends a `HEAD` request to the static feed URL and compares its ETag and Last-Modified headers with the ones stored
+   after the previous import.
+2. If either one is equal, does nothing.
+3. Otherwise downloads the ZIP, parses all GTFS files, replaces the data in PostgreSQL inside one transaction, then
    warms the cache.
 
 The import is idempotent — running it multiple times with an unchanged feed has no effect on the database or cache.
@@ -269,7 +277,7 @@ The import is idempotent — running it multiple times with an unchanged feed ha
 
 Backed by Caffeine. Two categories:
 
-### Startup caches — warmed after every feed import
+### Startup caches — warmed on startup and after every feed import
 
 These hold all stops and routes in memory. Invalidated and reloaded whenever a new GTFS static feed is imported.
 
@@ -287,8 +295,11 @@ No TTL — entries live until the next feed import triggers invalidation.
 |-----------------------|-----------------------|-----------------------------|-----------|
 | `departuresCache`     | `(StopId, LocalDate)` | `List<Departure>`           | 5 minutes |
 | `activeServicesCache` | `LocalDate`           | `Set<String>` (service IDs) | 6 hours   |
+| `tripDelaysCache`     | `TripId`              | `List<TripDelay>`           | 30 seconds |
+
+`tripDelaysCache` is defined, but nothing fills it yet: no scheduler refreshes the live feeds (#3).
 
 On a cache miss, the repository queries PostgreSQL and stores the result. After TTL expiry the next request repopulates
-from the DB.
+from the DB. No cache has a size limit (#30 bounds the departures cache).
 
 Controllers never hit the database directly — all reads go through the cache layer.
